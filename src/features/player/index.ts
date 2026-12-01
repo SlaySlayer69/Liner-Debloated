@@ -1,4 +1,4 @@
-export { playerRuntime } from "./engine/playerRuntime";
+export { playerRuntime, type PlayerNerdStats } from "./engine/playerRuntime";
 export {
   playerEngine,
   type PlayerStatus,
@@ -6,7 +6,18 @@ export {
 } from "./engine/playerEngine";
 export { toVolumeGain, toVolumeLevel } from "./engine/volume";
 export { playCollectionRadio } from "./engine/playCollectionRadio";
-export { isRadioContext, nextRepeatMode } from "./engine/radioMode";
+export {
+  listAudioOutputDevices,
+  supportsAudioOutputSelection,
+  SYSTEM_DEFAULT_DEVICE_ID,
+  type AudioOutputDevice,
+  type AudioOutputSnapshot,
+} from "./engine/audioOutput";
+export {
+  isRadioContext,
+  isWaveContext,
+  nextRepeatMode,
+} from "./engine/radioMode";
 export {
   usePlayerStore,
   type AccentVariant,
@@ -16,6 +27,7 @@ export {
   type DefaultPlaybackContext,
   type RepeatMode,
 } from "./store/playerStore";
+export { useHiddenStore } from "./store/hiddenStore";
 export { usePlayerState } from "./hooks/usePlayerState";
 export { useAppIconSync } from "./hooks/useAppIconSync";
 export {
@@ -41,4 +53,3 @@ export {
   SpeedPitchPicker,
   type SpeedPitchPickerProps,
 } from "./ui/SpeedPitchPicker";
-export { useGlassBlur } from "./store/visualModeStore";

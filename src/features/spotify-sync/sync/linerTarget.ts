@@ -1,5 +1,10 @@
 import { api, ApiError } from "@/shared/api";
-import type { SearchResult, Track } from "@/shared/contracts";
+import type {
+  ArtistSnapshotInput,
+  CollectionSnapshotInput,
+  SearchResult,
+  Track,
+} from "@/shared/contracts";
 import {
   artistsMatch,
   cleanTitle,
@@ -17,8 +22,6 @@ import type {
   SpotifyTrack,
 } from "../api/spotifyClient";
 import { LinerPlaylistMissingError, type LinerTarget } from "./syncEngine";
-
-const ADD_FALLBACK_CONCURRENCY = 4;
 
 function largestImage(images?: SpotifyImage[] | null): string | undefined {
   if (!images?.length) return undefined;
@@ -62,9 +65,9 @@ async function matchAlbum(album: SpotifyAlbum) {
   return {
     id: hit.id,
     snapshot: {
-      id: hit.id,
       title: hit.title,
       ...(hit.cover ? { cover: { url: hit.cover.url } } : {}),
+      ...(hit.artists.length ? { artists: hit.artists } : {}),
       ...(album.total_tracks ? { trackCount: album.total_tracks } : {}),
     },
   };
@@ -80,54 +83,61 @@ async function matchArtist(artist: SpotifyArtist) {
   return {
     id: hit.id,
     snapshot: {
-      id: hit.id,
       name: hit.name,
-      title: hit.name,
       ...(hit.cover ? { cover: { url: hit.cover.url } } : {}),
     },
   };
+}
+
+/** liner track id -> playlist item id of everything in the playlist */
+async function playlistItemIds(
+  playlistId: string,
+): Promise<Record<string, string>> {
+  const read = await api.readUserPlaylist(playlistId);
+  if (read.notModified) return {};
+  const ids: Record<string, string> = {};
+  for (const item of read.items) ids[item.track.id] = item.id;
+  return ids;
 }
 
 async function addPlaylistTracks(
   playlistId: string,
   tracks: Track[],
 ): Promise<Record<string, string>> {
-  const added: Record<string, string> = {};
   try {
-    const result = await api.addPlaylistTrackSnapshots(playlistId, tracks);
-    for (const item of result.items) added[item.track.id] = item.id;
-    return added;
+    // the api answers with counts only; the item ids come from reading the playlist back
+    await api.addPlaylistTracks(
+      playlistId,
+      tracks.map((track) => track.id),
+    );
   } catch (error) {
-    if (error instanceof ApiError && error.status === 410)
+    if (isMissing(error) && !(await linerTarget.hasPlaylist(playlistId)))
       throw new LinerPlaylistMissingError();
-    // 404 / 405: a server without the batch endpoint, fall back below
-    if (
-      !(error instanceof ApiError) ||
-      (error.status !== 404 && error.status !== 405)
-    )
-      throw error;
+    throw error;
   }
-  // older servers only take one track per request
-  let cursor = 0;
-  const worker = async () => {
-    while (cursor < tracks.length) {
-      const track = tracks[cursor++];
-      try {
-        const item = await api.addPlaylistTrack(playlistId, track.id, track);
-        added[track.id] = item.id;
-      } catch (error) {
-        if (isMissing(error)) throw new LinerPlaylistMissingError();
-        // 409: already in the playlist; anything else is retried on the next change
-      }
-    }
-  };
-  await Promise.all(
-    Array.from(
-      { length: Math.min(ADD_FALLBACK_CONCURRENCY, tracks.length) },
-      worker,
-    ),
+  const items = await playlistItemIds(playlistId);
+  const wanted = new Set(tracks.map((track) => track.id));
+  return Object.fromEntries(
+    Object.entries(items).filter(([trackId]) => wanted.has(trackId)),
   );
-  return added;
+}
+
+// the user's own playlists, read at most every few seconds during one sync
+let ownPlaylists: { at: number; ids: Promise<Set<string>> } | null = null;
+const OWN_PLAYLISTS_TTL_MS = 10_000;
+
+function ownPlaylistIds(): Promise<Set<string>> {
+  if (ownPlaylists && Date.now() - ownPlaylists.at < OWN_PLAYLISTS_TTL_MS)
+    return ownPlaylists.ids;
+  const ids = api
+    .listPlaylists()
+    .then(({ items }) => new Set(items.map((playlist) => playlist.id)));
+  ownPlaylists = { at: Date.now(), ids };
+  // a failed read must not be remembered as "no playlists"
+  ids.catch(() => {
+    ownPlaylists = null;
+  });
+  return ids;
 }
 
 export const linerTarget: LinerTarget = {
@@ -146,19 +156,26 @@ export const linerTarget: LinerTarget = {
   setLiked: (trackId, liked) => setTrackLiked(trackId, liked),
 
   async savedCollectionIds(type) {
-    const { items } = await api.listSavedCollections(type);
-    const key = type === "albums" ? "album" : "artist";
-    return new Set(
-      items
-        .map(
-          (entry) =>
-            (entry as Record<string, { id?: string } | undefined>)[key]?.id,
-        )
-        .filter((id): id is string => Boolean(id)),
-    );
+    const { items } =
+      type === "artists"
+        ? await api.listSavedCollections("artists")
+        : await api.listSavedCollections("albums");
+    return new Set(items.map((entry) => entry.id));
   },
-  saveCollection: (type, item) =>
-    api.saveCollection(type, item.id, item.snapshot),
+  async saveCollection(type, item) {
+    if (type === "artists")
+      await api.saveCollection(
+        "artists",
+        item.id,
+        item.snapshot as ArtistSnapshotInput,
+      );
+    else
+      await api.saveCollection(
+        "albums",
+        item.id,
+        item.snapshot as CollectionSnapshotInput,
+      );
+  },
   removeCollection: (type, id) => api.removeCollection(type, id),
 
   async createPlaylist(title, description) {
@@ -166,16 +183,13 @@ export const linerTarget: LinerTarget = {
       title: title.trim().slice(0, 200) || "Spotify",
       ...(description ? { description: description.slice(0, 2000) } : {}),
     });
+    ownPlaylists = null;
     return playlist.id;
   },
+  // decided from the user's playlist list, never from a failed read: a server error
+  // (or an api that moved) must not look like a deleted playlist and start a new copy
   async hasPlaylist(playlistId) {
-    try {
-      await api.readUserPlaylist(playlistId, { limit: 1 });
-      return true;
-    } catch (error) {
-      if (isMissing(error)) return false;
-      throw error;
-    }
+    return (await ownPlaylistIds()).has(playlistId);
   },
   addPlaylistTracks,
   async removePlaylistItem(playlistId, itemId) {

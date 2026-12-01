@@ -22,3 +22,8 @@ export {
   UnsupportedLinkError,
 } from "./links/publicSource";
 export type { LinkedSource } from "./sync/types";
+export {
+  findDuplicateEmptyPlaylists,
+  removeDuplicateEmptyPlaylists,
+  type PlaylistSummary,
+} from "./sync/cleanupDuplicates";

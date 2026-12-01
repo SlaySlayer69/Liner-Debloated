@@ -27,6 +27,34 @@ export interface OverlayStatePayload {
   durationMs: number;
   volume: number;
   isLiked: boolean;
+  /** only in the initial state: whether the overlay window is on screen right now */
+  visible?: boolean;
+  /** the track's line- or word-synced lyrics; null for plain lyrics or none */
+  lyrics?: OverlayLyrics | null;
+  /** the pixel mascot easter egg dances on the lyrics tray */
+  mascot?: boolean;
+  accent?: string;
+}
+
+export interface OverlayLyricWord {
+  /** start and end, ms into the track (the lyrics offset already applied) */
+  t: number;
+  e: number;
+  text: string;
+}
+
+export interface OverlayLyricLine {
+  t: number;
+  /** empty for an instrumental break */
+  text: string;
+  words?: OverlayLyricWord[];
+}
+
+export interface OverlayLyrics {
+  trackId: string;
+  /** every sung line has word timings */
+  wordLevel: boolean;
+  lines: OverlayLyricLine[];
 }
 
 export interface OverlayAction {
@@ -44,6 +72,25 @@ export interface OverlayAction {
     | "volumeDown"
     | "setVolume"
     | "focusMainWindow"
-    | "closeOverlay";
-  payload?: any;
+    | "closeOverlay"
+    // the overlay page moving its own window with the cursor (Windows)
+    | "dragStart"
+    | "dragEnd"
+    // the lyrics tray under the card needs the window taller ({ open: boolean })
+    | "lyricsTray";
+  payload?: OverlayActionPayload;
+}
+
+/** the fields overlay actions carry; each handler reads the one its action uses (and checks it) */
+export interface OverlayActionPayload {
+  /** seek */
+  positionMs?: number;
+  /** seekBy */
+  deltaMs?: number;
+  /** setVolume, 0..1 */
+  volume?: number;
+  /** lyricsTray */
+  open?: boolean;
+  /** like from the global shortcut while the main window is hidden */
+  fromGlobalShortcut?: boolean;
 }

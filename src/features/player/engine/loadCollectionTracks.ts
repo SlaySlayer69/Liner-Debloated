@@ -20,8 +20,9 @@ export async function loadCollectionTracks(
   if (kind === "playlist" && ownedPlaylist) {
     const cached = queryCache.get<{ tracks: Track[] }>(`playlist:detail:${id}`);
     if (cached?.tracks?.length) return cached.tracks;
-    const res = await api.getUserPlaylist(id);
-    return (res.items || []).map((item) => toClientTrack(item.track));
+    const res = await api.readUserPlaylist(id);
+    if (res.notModified) return [];
+    return res.items.map((item) => toClientTrack(item.track));
   }
 
   const cached = queryCache.get<{ tracks: Track[] }>(
@@ -35,7 +36,9 @@ export async function loadCollectionTracks(
   const userItems = (collection as unknown as { items?: { track: unknown }[] })
     .items;
   if (Array.isArray(userItems))
-    return userItems.map((item) => toClientTrack(item.track));
+    return userItems.map((item) =>
+      toClientTrack(item.track as Parameters<typeof toClientTrack>[0]),
+    );
   // album tracks often come without artwork of their own
   const cover = collection.cover?.url ? mediaUrl(collection.cover.url) : "";
   return (collection.tracks || []).map((raw) => {

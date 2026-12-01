@@ -4,6 +4,12 @@ import {
   type SetActivity,
 } from "@xhayper/discord-rpc";
 import { handleTrusted, onTrusted } from "./ipc-guard.js";
+import { IS_STAGING } from "./channel.js";
+
+const SHARE_BASE_URL =
+  IS_STAGING || process.env.VITE_API_URL?.includes("staging.tryliner.fun")
+    ? "https://staging.tryliner.fun/link"
+    : "https://link.tryliner.fun";
 
 const ARRPC_USERNAME = "arrpc";
 
@@ -20,6 +26,12 @@ export interface DiscordRpcSettings {
   showButton: boolean;
   showDownloadButton: boolean;
 }
+
+type BooleanSetting = {
+  [K in keyof DiscordRpcSettings]: DiscordRpcSettings[K] extends boolean
+    ? K
+    : never;
+}[keyof DiscordRpcSettings];
 
 export interface DiscordRpcTrackInfo {
   id: string;
@@ -226,7 +238,7 @@ export class DiscordRpcManager {
 
     const validatedPatch: Partial<DiscordRpcSettings> = {};
 
-    const booleanFields: (keyof DiscordRpcSettings)[] = [
+    const booleanFields: BooleanSetting[] = [
       "enabled",
       "showArtwork",
       "showArtistSmallImage",
@@ -236,9 +248,8 @@ export class DiscordRpcManager {
       "showDownloadButton",
     ];
     for (const key of booleanFields) {
-      if (typeof patch[key] === "boolean") {
-        (validatedPatch as any)[key] = patch[key];
-      }
+      const value = patch[key];
+      if (typeof value === "boolean") validatedPatch[key] = value;
     }
 
     const validStatusTypes: DiscordStatusDisplayType[] = [
@@ -420,7 +431,7 @@ export class DiscordRpcManager {
       if (this.settings.showButton && track.id) {
         buttons.push({
           label: "Listen on Liner",
-          url: `https://link.tryliner.fun/track?id=${encodeURIComponent(track.id)}`,
+          url: `${SHARE_BASE_URL}/track?id=${encodeURIComponent(track.id)}`,
         });
       }
 

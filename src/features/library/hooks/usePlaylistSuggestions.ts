@@ -12,13 +12,6 @@ const SEED_COUNT = 3;
 // last suggestions per playlist, so coming back to a playlist doesn't reshuffle them
 const cache = new Map<string, Track[]>();
 
-function randomWaveId(): string {
-  return typeof crypto !== "undefined" &&
-    typeof crypto.randomUUID === "function"
-    ? crypto.randomUUID()
-    : `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`;
-}
-
 /**
  * songs similar to a few random songs of the playlist, none of which is in the playlist
  * already; `exclude` keeps a reload from showing the same suggestions again
@@ -29,10 +22,9 @@ export async function fetchPlaylistSuggestions(
   random: () => number = Math.random,
 ): Promise<Track[]> {
   if (tracks.length === 0) return [];
-  const waveId = randomWaveId();
   const results = await Promise.allSettled(
     pickSeeds(tracks, SEED_COUNT, random).map((seed) =>
-      api.getRadio(seed.id, { k: 15, wave_id: waveId }),
+      api.getRadio(seed.id, { k: 15 }),
     ),
   );
   const lists = results.map((result) =>
