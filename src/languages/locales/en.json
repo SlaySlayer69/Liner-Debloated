@@ -1515,11 +1515,27 @@
         "failed": "Could not read your playlists"
       }
     },
-    "layout_style": {
-      "title": "Layout",
-      "description": "Modern puts the logo and your library in the sidebar. Classic brings back the earlier layout with the logo in the top bar.",
-      "modern": "Modern",
-      "classic": "Classic"
+    "design": {
+      "title": "Design",
+      "preset": {
+        "title": "Look",
+        "description": "The new design, the earlier one, or pick single parts below.",
+        "new": "New",
+        "classic": "Classic",
+        "custom": "Custom"
+      },
+      "layout": {
+        "title": "Classic layout",
+        "description": "Logo in a bar across the top and a full-height sidebar, like before."
+      },
+      "progress": {
+        "title": "Progress across the whole player",
+        "description": "The player bar fills up in the colour of the cover as the song plays, and a click anywhere on it seeks."
+      },
+      "colors": {
+        "title": "White instead of accent colour",
+        "description": "Buttons, logo and highlights in white (black on the light theme) instead of the accent colour."
+      }
     }
   },
   "toast": {

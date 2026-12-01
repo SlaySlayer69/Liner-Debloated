@@ -961,11 +961,27 @@
         "failed": "Deine Playlists konnten nicht gelesen werden"
       }
     },
-    "layout_style": {
-      "title": "Layout",
-      "description": "Modern zeigt Logo und Bibliothek in der Seitenleiste. Klassisch holt das frühere Layout mit dem Logo in der oberen Leiste zurück.",
-      "modern": "Modern",
-      "classic": "Klassisch"
+    "design": {
+      "title": "Design",
+      "preset": {
+        "title": "Aussehen",
+        "description": "Das neue Design, das frühere, oder einzelne Teile davon unten wählen.",
+        "new": "Neu",
+        "classic": "Klassisch",
+        "custom": "Eigenes"
+      },
+      "layout": {
+        "title": "Klassisches Layout",
+        "description": "Logo in einer Leiste oben und eine durchgehende Seitenleiste, wie früher."
+      },
+      "progress": {
+        "title": "Fortschritt über den ganzen Player",
+        "description": "Die Player-Leiste füllt sich in der Farbe des Covers, während das Lied läuft; ein Klick irgendwo darauf springt dorthin."
+      },
+      "colors": {
+        "title": "Weiß statt Akzentfarbe",
+        "description": "Buttons, Logo und Hervorhebungen in Weiß (im hellen Design schwarz) statt in der Akzentfarbe."
+      }
     }
   },
   "toast": {

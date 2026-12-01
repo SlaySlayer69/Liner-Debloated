@@ -264,8 +264,23 @@ const SETTING_ITEMS: { tabId: TabId; titleKey: string; descKey?: string }[] = [
   },
   {
     tabId: "Appearance",
-    titleKey: "settings.layout_style.title",
-    descKey: "settings.layout_style.description",
+    titleKey: "settings.design.preset.title",
+    descKey: "settings.design.preset.description",
+  },
+  {
+    tabId: "Appearance",
+    titleKey: "settings.design.layout.title",
+    descKey: "settings.design.layout.description",
+  },
+  {
+    tabId: "Appearance",
+    titleKey: "settings.design.progress.title",
+    descKey: "settings.design.progress.description",
+  },
+  {
+    tabId: "Appearance",
+    titleKey: "settings.design.colors.title",
+    descKey: "settings.design.colors.description",
   },
 
   // Storage
