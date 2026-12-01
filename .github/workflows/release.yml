@@ -122,6 +122,9 @@ jobs:
   release:
     name: Draft release
     needs: [prepare, build]
+    # a missing mac build (github sometimes has no macos runner free and cancels the job)
+    # must not hold back the windows installer: release whatever was built
+    if: ${{ !cancelled() && needs.prepare.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -130,6 +133,10 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           path: artifacts
+
+      - name: Require the windows installer
+        run: |
+          ls artifacts/windows-installer/*.exe >/dev/null 2>&1 || { echo "no windows installer was built"; exit 1; }
 
       - name: Write checksums and notes
         env:
