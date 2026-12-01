@@ -17,6 +17,7 @@ import { useOverlaySettingsStore } from "../store/overlaySettingsStore";
 import { useShortcutsStore } from "@/features/shortcuts/store/shortcutsStore";
 import { useLyricsStore } from "@/features/lyrics/store/lyricsStore";
 import { useAccentStore } from "@/features/settings/store/accentStore";
+import { useDesignPrefsStore } from "@/features/settings/store/designPrefsStore";
 import { toOverlayLyrics } from "../lib/overlayLyrics";
 
 const PLAYING_RESYNC_DRIFT_MS = 1_500;
@@ -54,7 +55,10 @@ export function useOverlaySync() {
     [currentTrackId, lyricsTrackId, syncedLines],
   );
   const mascot = useOverlaySettingsStore((s) => s.mascot);
-  const accent = useAccentStore((s) => s.accent);
+  const chosenAccent = useAccentStore((s) => s.accent);
+  const classicColors = useDesignPrefsStore((s) => s.classicColors);
+  // the classic look has no accent: the overlay heart stays white like the app
+  const accent = classicColors ? "#FFFFFF" : chosenAccent;
   const sentPositionRef = useRef<SentPosition | null>(null);
   const lastUnmutedLevelRef = useRef(DEFAULT_UNMUTE_LEVEL);
   const [seekTick, setSeekTick] = useState(0);

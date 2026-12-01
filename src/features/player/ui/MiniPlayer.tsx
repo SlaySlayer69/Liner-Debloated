@@ -40,6 +40,15 @@ import DropdownMenu from "@/shared/ui/DropdownMenu";
 import { ExplicitBadge, ScrollableText } from "@/shared/ui";
 import { useSongMenuItems } from "../hooks/useSongMenuItems";
 import { CrossfadeCover, TEXT_SWAP } from "./CrossfadeCover";
+import { useDesignPrefsStore } from "@/features/settings/store/designPrefsStore";
+import { useCoverProgressTint } from "../lib/progressTint";
+
+const PROGRESS_STEP_MS = 1000;
+const PROGRESS_JUMP_TRANSITION =
+  "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
+// the fill moves in one eased step per played second instead of a uniform crawl
+const PROGRESS_TICK_TRANSITION =
+  "transform 600ms cubic-bezier(0.22, 1, 0.36, 1)";
 
 export interface MiniPlayerProps {
   onQueueOpenChange?: (open: boolean) => void;
@@ -281,6 +290,52 @@ function MiniPlayer({
 
   const isPlaying = player.status === "playing";
   const isLoading = player.status === "loading";
+
+  // the classic bar: the whole player fills up as the song plays, and a press anywhere seeks
+  const classicProgress = useDesignPrefsStore((state) => state.classicProgress);
+  const progressTint = useCoverProgressTint(
+    player.currentTrack?.coverUrl || "",
+    isLight,
+    classicProgress,
+  );
+  const [scrubRatio, setScrubRatio] = useState<number | null>(null);
+  const steppedProgress =
+    durationMs > 0
+      ? Math.min(
+          1,
+          isPlaying
+            ? Math.floor(player.positionMs / PROGRESS_STEP_MS) *
+                (PROGRESS_STEP_MS / durationMs)
+            : player.positionMs / durationMs,
+        )
+      : 0;
+  const shownProgress = scrubRatio ?? steppedProgress;
+  const startScrub = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!classicProgress || e.button !== 0 || !durationMs) return;
+    const target = e.target as Element | null;
+    if (
+      target?.closest?.(
+        "button, a, input, [role='button'], [role='slider'], .prevent-seek",
+      )
+    )
+      return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width) return;
+    const ratioAt = (clientX: number) =>
+      Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    setScrubRatio(ratioAt(e.clientX));
+    const onMove = (ev: PointerEvent) => setScrubRatio(ratioAt(ev.clientX));
+    const onUp = (ev: PointerEvent) => {
+      setScrubRatio(null);
+      playerEngine.seek(ratioAt(ev.clientX) * durationMs);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+  };
   const trackTitle = player.currentTrack?.title ?? t("player.nothing_playing");
   const trackArtists = player.currentTrack?.artists ?? t("player.choose_track");
 
@@ -447,8 +502,49 @@ function MiniPlayer({
                     : "bg-bg-primary"
                 }`
               : "rounded-3xl border-[0.5px] border-border-tertiary bg-bg-primary"
-        }`}
+        } ${classicProgress ? "cursor-pointer" : ""}`}
+        onPointerDown={startScrub}
       >
+        {classicProgress && (
+          <>
+            <div
+              className="absolute inset-0 z-0 pointer-events-none origin-left"
+              style={{
+                backgroundColor: progressTint.accentColor,
+                transform: `scaleX(${shownProgress})`,
+                transition:
+                  scrubRatio !== null
+                    ? "none"
+                    : isPlaying
+                      ? PROGRESS_TICK_TRANSITION
+                      : PROGRESS_JUMP_TRANSITION,
+              }}
+            />
+            <div
+              className={`absolute z-30 prevent-seek bottom-[2px] ${
+                usesRoundedStyle
+                  ? "left-[18px] right-[18px]"
+                  : "left-[8px] right-[8px]"
+              }`}
+              onPointerDown={(e) => e.stopPropagation()}
+            >
+              <TimelineSlider
+                positionMs={player.positionMs}
+                durationMs={durationMs}
+                onSeek={(pos) => playerEngine.seek(pos)}
+                size="xs"
+                fillColor={progressTint.accentColorSolid}
+                trackBg={
+                  isLight ? "rgba(0, 0, 0, 0.08)" : "rgba(255, 255, 255, 0.15)"
+                }
+                trackActiveBg={
+                  isLight ? "rgba(0, 0, 0, 0.16)" : "rgba(255, 255, 255, 0.32)"
+                }
+                className="!h-[14px]"
+              />
+            </div>
+          </>
+        )}
         <div
           className={`relative grid h-full pointer-events-none ${
             embedded
@@ -673,7 +769,9 @@ function MiniPlayer({
               </button>
             </div>
             <div
-              className="pointer-events-auto w-full max-w-[460px] prevent-seek"
+              className={`pointer-events-auto w-full max-w-[460px] prevent-seek ${
+                classicProgress ? "hidden" : ""
+              }`}
               onPointerDown={(e) => e.stopPropagation()}
             >
               <TimelineSlider

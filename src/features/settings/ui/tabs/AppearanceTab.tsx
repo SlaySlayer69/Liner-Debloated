@@ -3,12 +3,10 @@ import { useTheme } from "next-themes";
 import { useTranslation, LOCALE_OPTIONS } from "@/languages";
 import { MenuSelect, ToggleSwitch } from "@/shared/ui";
 import { revealThemeChange } from "@/shared/lib";
-import {
-  useLayoutStyleStore,
-  type LayoutStyle,
-} from "@/features/navigation/store/layoutStyleStore";
 import { SegmentedControl, SettingRow, SettingSection } from "../controls";
 import { AccentPicker } from "./AccentPicker";
+import { DesignSection } from "./DesignSection";
+import { useDesignPrefsStore } from "../../store/designPrefsStore";
 import { useAccentStore } from "../../store/accentStore";
 import { useSidebarPrefsStore } from "@/features/library";
 
@@ -55,8 +53,7 @@ type ThemeMode = "system" | "light" | "dark";
 
 export function AppearanceTab({ searchQuery }: { searchQuery?: string }) {
   const { t, locale, setLocale } = useTranslation();
-  const layoutStyle = useLayoutStyleStore((state) => state.layout);
-  const setLayoutStyle = useLayoutStyleStore((state) => state.setLayout);
+  const classicColors = useDesignPrefsStore((state) => state.classicColors);
   const { theme, setTheme } = useTheme();
   const electron = typeof window !== "undefined" ? window.linerElectron : null;
   const [rememberWindowBounds, setRememberWindowBounds] = useState(false);
@@ -127,25 +124,6 @@ export function AppearanceTab({ searchQuery }: { searchQuery?: string }) {
         />
 
         <SettingRow
-          title={t("settings.layout_style.title")}
-          description={t("settings.layout_style.description")}
-          titleKey="settings.layout_style.title"
-          descKey="settings.layout_style.description"
-          searchQuery={searchQuery}
-          control={
-            <SegmentedControl<LayoutStyle>
-              ariaLabel={t("settings.layout_style.title")}
-              value={layoutStyle}
-              onChange={setLayoutStyle}
-              options={[
-                { value: "modern", label: t("settings.layout_style.modern") },
-                { value: "classic", label: t("settings.layout_style.classic") },
-              ]}
-            />
-          }
-        />
-
-        <SettingRow
           title={t("settings.theme.title")}
           description={t("settings.theme.description")}
           titleKey="settings.theme.title"
@@ -161,20 +139,23 @@ export function AppearanceTab({ searchQuery }: { searchQuery?: string }) {
           }
         />
 
-        <SettingRow
-          title={t("settings.accent.title")}
-          description={t("settings.accent.description")}
-          titleKey="settings.accent.title"
-          descKey="settings.accent.description"
-          searchQuery={searchQuery}
-          control={
-            <AccentPicker
-              value={accent}
-              onChange={setAccent}
-              label={t("settings.accent.title")}
-            />
-          }
-        />
+        {/* the classic colours have no accent to pick */}
+        {!classicColors && (
+          <SettingRow
+            title={t("settings.accent.title")}
+            description={t("settings.accent.description")}
+            titleKey="settings.accent.title"
+            descKey="settings.accent.description"
+            searchQuery={searchQuery}
+            control={
+              <AccentPicker
+                value={accent}
+                onChange={setAccent}
+                label={t("settings.accent.title")}
+              />
+            }
+          />
+        )}
 
         {electron?.setRememberWindowBounds ? (
           <SettingRow
@@ -192,6 +173,7 @@ export function AppearanceTab({ searchQuery }: { searchQuery?: string }) {
           />
         ) : null}
       </SettingSection>
+      <DesignSection searchQuery={searchQuery} />
       <SidebarSection searchQuery={searchQuery} />
     </div>
   );
