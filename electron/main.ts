@@ -48,6 +48,7 @@ import {
 import { TouchBarManager } from "./touchbar.js";
 import { registerAuthSessionIpc } from "./auth-session-ipc.js";
 import { registerSpotifyIpc } from "./spotify/ipc.js";
+import { registerForkUpdater } from "./fork-updater/ipc.js";
 import { ThumbarController } from "./thumbar.js";
 import { OverlayManager } from "./overlay.js";
 import { detectCompositor } from "./compositor/index.js";
@@ -1816,14 +1817,8 @@ if (!gotTheLock) {
       },
     );
 
-    // this fork has no update channel of its own: the original liner's github releases and
-    // ota bundles would replace it, so update checks always report that nothing is available
-    handleTrusted("updater:check-for-updates", () => ({ available: false }));
-    handleTrusted("updater:download-update", () => ({
-      success: false,
-      error: "Updates are disabled",
-    }));
-    handleTrusted("updater:quit-and-install", () => false);
+    // updates come from this fork's own github releases (never from the original liner)
+    registerForkUpdater(() => mainWindow);
 
     app.on("activate", () => {
       if (

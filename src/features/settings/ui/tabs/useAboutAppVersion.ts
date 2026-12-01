@@ -29,8 +29,16 @@ export function useAboutAppVersion() {
       await useUpdaterStore.getState().checkForUpdates();
       const status = useUpdaterStore.getState().status;
       const updateInfo = useUpdaterStore.getState().updateInfo;
+      const error = useUpdaterStore.getState().error;
       if (status === "available" && updateInfo) {
         useUpdaterStore.getState().openDialog();
+      } else if (error) {
+        toast(t("settings.about.update_check_failed"), "error", {
+          description:
+            error === "github_token_invalid"
+              ? t("settings.about.token_invalid")
+              : error,
+        });
       } else {
         toast(
           t("settings.about.latest_version_toast", { version: appVersion }),
