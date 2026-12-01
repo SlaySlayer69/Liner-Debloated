@@ -33,6 +33,7 @@ import {
 } from "@/features/spotify-sync";
 import { SettingBlock, SettingRow, SettingSection } from "../controls";
 import { SpotifyLinksSection } from "./SpotifyLinksSection";
+import { SpotifyCleanupRow } from "./SpotifyCleanupRow";
 
 const SPOTIFY_DASHBOARD = "https://developer.spotify.com/dashboard";
 const CLIENT_ID_PATTERN = /^[0-9a-f]{32}$/i;
@@ -518,6 +519,7 @@ export function SpotifyTab({ searchQuery }: { searchQuery?: string }) {
             </button>
           }
         />
+        <SpotifyCleanupRow searchQuery={searchQuery} />
       </SettingSection>
     </div>
   );

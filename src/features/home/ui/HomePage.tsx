@@ -1,13 +1,12 @@
 import { useState, useEffect } from "react";
 import PopularTracksSection from "./PopularTracksSection";
 import HomePageSkeleton from "./HomePageSkeleton";
+import MyWaveHero, { MyWaveBackdrop } from "./MyWaveHero";
 import { useRecentlyPlayed } from "../hooks/useRecentlyPlayed";
 import { useMostSaved, usePopularAlbums } from "../hooks/useExploreCollections";
 import { StatisticsSection } from "@/features/stats";
 import { useTranslation } from "@/languages";
 import Button from "@/shared/ui/Button";
-import { usePageBackdrop } from "@/shared/lib";
-import { AlbumFill, BookmarkFill, TimeFill } from "@mingcute/react";
 
 export default function HomePage() {
   const [attempt, setAttempt] = useState(0);
@@ -23,17 +22,6 @@ function HomeFeed({ onRetry }: { onRetry: () => void }) {
     useRecentlyPlayed(20);
   const { items: popularAlbums, isLoading: albumsLoading } = usePopularAlbums();
   const { items: mostSaved, isLoading: savedLoading } = useMostSaved();
-  const firstAlbum = popularAlbums[0];
-  const firstAlbumCover =
-    firstAlbum?.type === "album" ? firstAlbum.item.coverUrl : undefined;
-  const firstRecent = recentlyPlayed?.[0];
-  usePageBackdrop(
-    firstAlbumCover ||
-      (firstRecent?.type === "track" || firstRecent?.type === "album"
-        ? firstRecent.item.coverUrl
-        : undefined) ||
-      undefined,
-  );
 
   const isDataLoading = recentLoading || albumsLoading || savedLoading;
 
@@ -56,7 +44,8 @@ function HomeFeed({ onRetry }: { onRetry: () => void }) {
   return (
     // the header only sits on the right now, so the feed starts at the top:
     // the 36px "Your Mixes" row is centred on the sidebar logo (16px + 23px / 2)
-    <div className="relative h-full w-full overflow-y-auto overflow-x-hidden bg-transparent pt-[var(--home-feed-top,10px)] pb-(--page-inset-bottom)">
+    <div className="relative h-full w-full overflow-y-auto overflow-x-hidden bg-transparent pt-[10px] pb-(--page-inset-bottom)">
+      {isReady && !nothingLoaded && <MyWaveBackdrop />}
       <div className="relative z-1 grid grid-cols-1 items-start w-full">
         {isReady && nothingLoaded && (
           <div className="col-start-1 row-start-1 flex min-h-[60vh] w-full flex-col items-center justify-center gap-[6px] px-[24px] text-center">
@@ -78,22 +67,21 @@ function HomeFeed({ onRetry }: { onRetry: () => void }) {
 
         {isReady && !nothingLoaded && (
           <div className="col-start-1 row-start-1 w-full pb-[16px]">
+            <MyWaveHero />
             {popularAlbums.length > 0 && (
               <PopularTracksSection
                 title={t("home.popularAlbums")}
-                icon={<AlbumFill />}
                 items={popularAlbums}
-                headingMarginTop="mt-0"
+                headingMarginTop="mt-[14px]"
               />
             )}
 
             {recentlyPlayed && recentlyPlayed.length > 0 && (
               <PopularTracksSection
                 title={t("home.jumpBackIn")}
-                icon={<TimeFill />}
                 items={recentlyPlayed}
                 headingMarginTop={
-                  popularAlbums.length > 0 ? "mt-[22px]" : "mt-0"
+                  popularAlbums.length > 0 ? "mt-[22px]" : "mt-[14px]"
                 }
               />
             )}
@@ -103,7 +91,6 @@ function HomeFeed({ onRetry }: { onRetry: () => void }) {
             {mostSaved.length > 0 && (
               <PopularTracksSection
                 title={t("home.mostSaved")}
-                icon={<BookmarkFill />}
                 items={mostSaved}
                 headingMarginTop="mt-[22px]"
               />

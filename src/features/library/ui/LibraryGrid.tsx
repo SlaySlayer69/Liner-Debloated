@@ -1,10 +1,13 @@
 import { useMemo, useState, useCallback } from "react";
 import { useStableNavigate } from "@/shared/hooks/useStableNavigate";
 import AlbumCard from "@/features/collection/ui/AlbumCard";
+import { openRelease } from "@/features/collection/lib/openRelease";
 import { collectionPreviewState } from "@/features/collection/lib/collectionPreview";
 import { prefetchCollection } from "@/features/collection/hooks/useCollection";
 import PlaylistCard from "./PlaylistCard";
 import SourceBadge from "./SourceBadge";
+import { PinFill, PinLine } from "@mingcute/react";
+import { useSidebarPrefsStore } from "../store/sidebarPrefsStore";
 import CoverImage from "@/features/covers/ui/CoverImage";
 import DropdownMenu, { type DropdownMenuItem } from "@/shared/ui/DropdownMenu";
 import type {
@@ -14,7 +17,8 @@ import type {
 } from "../types";
 import { useTranslation } from "@/languages";
 import { useModalStore } from "../store/modalStore";
-import { LuTrash2, LuRadio } from "react-icons/lu";
+import { LuGlobe, LuLock, LuRadio, LuTrash2 } from "react-icons/lu";
+import { usePlaylistVisibility } from "../hooks/usePlaylistVisibility";
 import { More2Fill, PlaylistFill, AddLine, Search3Fill } from "@mingcute/react";
 import { playCollectionRadio } from "@/features/player/engine/playCollectionRadio";
 import { useSidebarPinMenuItem } from "@/features/navigation/hooks/useSidebarPinMenuItem";
@@ -99,9 +103,9 @@ export function LibraryGridSkeleton({
 
 function useItemMenuItems(item: LibraryItemViewModel): DropdownMenuItem[] {
   const { t } = useTranslation();
-  // own playlists are always listed in the sidebar, so only the rest can be pinned
+  // playlists have the library's own sidebar pins; albums and artists use these
   const pinItem = useSidebarPinMenuItem(
-    item.source || item.href.startsWith("/library/playlist")
+    item.source || item.kind === "playlist"
       ? null
       : {
           kind: item.kind,
@@ -112,6 +116,11 @@ function useItemMenuItems(item: LibraryItemViewModel): DropdownMenuItem[] {
           href: item.href,
         },
   );
+  const { changeVisibility } = usePlaylistVisibility();
+  const pinned = useSidebarPrefsStore((state) =>
+    state.pinnedPlaylistIds.includes(item.id),
+  );
+  const togglePin = useSidebarPrefsStore((state) => state.togglePin);
   return useMemo(() => {
     if (item.source) return [];
     const entityType =
@@ -125,7 +134,42 @@ function useItemMenuItems(item: LibraryItemViewModel): DropdownMenuItem[] {
       (item.kind === "playlist"
         ? item.href.startsWith("/library/playlist")
         : false);
+    // only the user's own playlists carry a visibility (LibraryPage sets it)
+    const visibility: DropdownMenuItem[] =
+      item.kind === "playlist" && item.isPublic !== undefined
+        ? [
+            {
+              id: "visibility",
+              label: t(
+                item.isPublic
+                  ? "playlist.make_private"
+                  : "playlist.make_public",
+              ),
+              icon: item.isPublic ? (
+                <LuLock size={15} />
+              ) : (
+                <LuGlobe size={15} />
+              ),
+              onClick: () => void changeVisibility(item.id, !item.isPublic),
+            },
+          ]
+        : [];
+    const pin: DropdownMenuItem[] =
+      item.kind === "playlist" && item.isOwned
+        ? [
+            {
+              id: "pin",
+              label: t(
+                pinned ? "library.sidebar.unpin" : "library.sidebar.pin",
+              ),
+              icon: pinned ? <PinLine size={15} /> : <PinFill size={15} />,
+              onClick: () => togglePin(item.id),
+            },
+          ]
+        : [];
     return [
+      ...pin,
+      ...visibility,
       {
         id: "start-collection-radio",
         label: t("common.start_radio"),
@@ -170,8 +214,23 @@ function useItemMenuItems(item: LibraryItemViewModel): DropdownMenuItem[] {
     item.source,
     item.href,
     pinItem,
+    item.isPublic,
+    changeVisibility,
+    pinned,
+    togglePin,
     t,
   ]);
+}
+
+function ItemBadge({ item }: { item: LibraryItemViewModel }) {
+  const pinned = useSidebarPrefsStore((state) =>
+    state.pinnedPlaylistIds.includes(item.id),
+  );
+  if (item.source) return <SourceBadge source={item.source} />;
+  if (pinned && item.kind === "playlist") {
+    return <PinFill size={12} className="shrink-0 text-text-tertiary" />;
+  }
+  return null;
 }
 
 function LibraryItemCard({ item }: { item: LibraryItemViewModel }) {
@@ -186,7 +245,7 @@ function LibraryItemCard({ item }: { item: LibraryItemViewModel }) {
         coverUrl={item.imageUrl}
         trackCount={item.trackCount}
         subtitle={item.source ? item.subtitle : undefined}
-        badge={<SourceBadge source={item.source} />}
+        badge={<ItemBadge item={item} />}
         menuItems={menuItems}
       />
     );
@@ -202,7 +261,7 @@ function LibraryItemCard({ item }: { item: LibraryItemViewModel }) {
       href={item.href}
       linkState={link.state}
       onPointerDown={link.prefetch}
-      badge={<SourceBadge source={item.source} />}
+      badge={<ItemBadge item={item} />}
       menuItems={menuItems}
     />
   );
@@ -234,7 +293,14 @@ function LibraryItemRow({ item }: { item: LibraryItemViewModel }) {
     <div
       onContextMenu={handleContextMenu}
       onPointerDown={link.prefetch}
-      onClick={() => navigate(item.href, link.state)}
+      onClick={() => {
+        const open = () => navigate(item.href, link.state);
+        if (item.kind !== "album" || !item.href.startsWith("/collection?")) {
+          open();
+          return;
+        }
+        void openRelease(item.id, open, { trackCount: item.trackCount });
+      }}
       className="w-full flex items-center justify-between rounded-control p-[8px] outline-none transition-colors duration-150 ease-out cursor-pointer hover:bg-border-alpha-14 select-none"
     >
       <div className="flex items-center gap-[16px] min-w-0">

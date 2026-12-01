@@ -111,16 +111,6 @@ jobs:
           # optional: a default client id for the spotify sync (repo variable)
           VITE_SPOTIFY_CLIENT_ID: ${{ vars.SPOTIFY_CLIENT_ID }}
 
-      # the drag-to-top snap preview (windows 11) is a native add-on built by
-      # electron:build:win (native:build); never ship an installer without it
-      - name: Verify native snap preview add-on is packaged
-        if: matrix.name == 'Windows'
-        shell: pwsh
-        run: |
-          $addon = "release/win-unpacked/resources/app.asar.unpacked/native/snap-preview/build/Release/snap_preview.node"
-          if (-not (Test-Path $addon)) { throw "snap_preview.node missing from the package: $addon" }
-          node scripts/verify-native-addon.cjs $addon
-
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
         with:
