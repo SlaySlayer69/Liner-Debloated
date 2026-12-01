@@ -40,10 +40,11 @@ jobs:
       - name: Check
         run: pnpm check
 
-  # the client ships before the api, so main may be ahead of the api's main: pull requests only
+  # the client ships before the api, so main may be ahead of the api's main: pull requests only.
+  # the api repo is private to tryliner, so a fork cannot check it out: only there
   contract:
     name: Contract matches the api
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && github.repository == 'tryliner/desktop'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
