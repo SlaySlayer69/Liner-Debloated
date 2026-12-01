@@ -841,7 +841,16 @@
       "report_issue_desc": "Sende Fehlerberichte, Funktionsvorschläge oder Feedback auf GitHub.",
       "special_thanks": "Besonderer Dank",
       "special_thanks_desc": "@braccato/core, @kawarp/react, Solar Icons und MingCute Icons.",
-      "license_notice": "Verbreitet unter der Liner Source-Available & Non-Commercial License."
+      "license_notice": "Verbreitet unter der Liner Source-Available & Non-Commercial License.",
+      "fork_repo": "Diese Version auf GitHub",
+      "updates_from": "Updates aus {repo}",
+      "token_hint": "Neue Versionen sind Entwürfe, die nur du sehen kannst. Damit Liner sie findet und installiert, speichere einen GitHub-Token mit Zugriff auf dieses Repository (Contents: Read and write, nur dieses Repository).",
+      "token_create": "Token erstellen",
+      "token_saved": "GitHub-Token gespeichert (verschlüsselt). Liner prüft die Entwürfe dieses Repositorys auf Updates.",
+      "token_save": "Speichern",
+      "token_remove": "Token entfernen",
+      "update_check_failed": "Update-Prüfung fehlgeschlagen",
+      "token_invalid": "Der GitHub-Token ist ungültig oder abgelaufen."
     },
     "connection": {
       "open_folder": "Speicherort öffnen"

@@ -177,6 +177,12 @@ export interface LinerElectronApi {
   ) => Promise<{ ok: true } | { ok: false; error: string }>;
   spotifyDisconnect?: () => Promise<boolean>;
   spotifyAccessToken?: () => Promise<string | null>;
+  forkUpdaterStatus?: () => Promise<{
+    repo: string;
+    hasToken: boolean;
+    canStore: boolean;
+  }>;
+  forkUpdaterSetToken?: (token: string | null) => Promise<boolean>;
   onShortcutStatus?: (
     cb: (status: Record<string, string>) => void,
   ) => () => void;
@@ -414,6 +420,9 @@ const api: LinerElectronApi = {
   spotifyConnect: (clientId) => ipcRenderer.invoke("spotify:connect", clientId),
   spotifyDisconnect: () => ipcRenderer.invoke("spotify:disconnect"),
   spotifyAccessToken: () => ipcRenderer.invoke("spotify:access-token"),
+  forkUpdaterStatus: () => ipcRenderer.invoke("fork-updater:token-status"),
+  forkUpdaterSetToken: (token) =>
+    ipcRenderer.invoke("fork-updater:set-token", token),
   onShortcutStatus: (cb) => {
     const listener = (_event: unknown, status: Record<string, string>) =>
       cb(status);

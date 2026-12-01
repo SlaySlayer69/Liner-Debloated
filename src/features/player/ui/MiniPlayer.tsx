@@ -520,29 +520,37 @@ function MiniPlayer({
                       : PROGRESS_JUMP_TRANSITION,
               }}
             />
-            <div
-              className={`absolute z-30 prevent-seek bottom-[2px] ${
-                usesRoundedStyle
-                  ? "left-[18px] right-[18px]"
-                  : "left-[8px] right-[8px]"
-              }`}
-              onPointerDown={(e) => e.stopPropagation()}
-            >
-              <TimelineSlider
-                positionMs={player.positionMs}
-                durationMs={durationMs}
-                onSeek={(pos) => playerEngine.seek(pos)}
-                size="xs"
-                fillColor={progressTint.accentColorSolid}
-                trackBg={
-                  isLight ? "rgba(0, 0, 0, 0.08)" : "rgba(255, 255, 255, 0.15)"
-                }
-                trackActiveBg={
-                  isLight ? "rgba(0, 0, 0, 0.16)" : "rgba(255, 255, 255, 0.32)"
-                }
-                className="!h-[14px]"
-              />
-            </div>
+            {/* the floating player also had the thin line at its bottom edge; the
+                embedded one only fills up, like before */}
+            {!embedded && (
+              <div
+                className={`absolute z-30 prevent-seek bottom-[2px] ${
+                  usesRoundedStyle
+                    ? "left-[18px] right-[18px]"
+                    : "left-[8px] right-[8px]"
+                }`}
+                onPointerDown={(e) => e.stopPropagation()}
+              >
+                <TimelineSlider
+                  positionMs={player.positionMs}
+                  durationMs={durationMs}
+                  onSeek={(pos) => playerEngine.seek(pos)}
+                  size="xs"
+                  fillColor={progressTint.accentColorSolid}
+                  trackBg={
+                    isLight
+                      ? "rgba(0, 0, 0, 0.08)"
+                      : "rgba(255, 255, 255, 0.15)"
+                  }
+                  trackActiveBg={
+                    isLight
+                      ? "rgba(0, 0, 0, 0.16)"
+                      : "rgba(255, 255, 255, 0.32)"
+                  }
+                  className="!h-[14px]"
+                />
+              </div>
+            )}
           </>
         )}
         <div

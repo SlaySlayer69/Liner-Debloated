@@ -3,6 +3,7 @@ import { Refresh1Line } from "@mingcute/react";
 import { useTranslation, getTranslationsForAllLocales } from "@/languages";
 import logo from "@/assets/logo.svg";
 import { AboutTabLinks } from "./AboutTabLinks";
+import { AboutUpdateSource } from "./AboutUpdateSource";
 import { AboutBackdrop } from "./AboutBackdrop";
 import { useAboutAppVersion } from "./useAboutAppVersion";
 
@@ -71,6 +72,7 @@ export function AboutTab({ searchQuery }: { searchQuery?: string }) {
             ? t("settings.about.checking_updates")
             : t("settings.about.check_updates")}
         </button>
+        <AboutUpdateSource />
         <div className="mt-[18px]">
           <AboutTabLinks />
         </div>

@@ -6,6 +6,7 @@ import {
   TelegramFill,
 } from "@mingcute/react";
 import { useTranslation } from "@/languages";
+import { FORK_REPO_URL } from "@/shared/config/fork";
 
 interface AboutLink {
   id: string;
@@ -32,6 +33,12 @@ export function AboutTabLinks() {
       url: "https://discord.gg/liner",
       label: t("settings.about.discord"),
       icon: <DiscordFill size={17} />,
+    },
+    {
+      id: "fork",
+      url: FORK_REPO_URL,
+      label: t("settings.about.fork_repo"),
+      icon: <GithubFill size={17} />,
     },
     {
       id: "github",
