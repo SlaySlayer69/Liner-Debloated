@@ -60,20 +60,6 @@ jobs:
             script: electron:build:win
             artifact: windows-installer
             files: release/*.exe
-          - name: Linux
-            os: ubuntu-latest
-            script: electron:build:linux
-            artifact: linux-packages
-            files: |
-              release/*.AppImage
-              release/*.deb
-          - name: macOS
-            os: macos-latest
-            script: electron:build:mac
-            artifact: macos-packages
-            files: |
-              release/*.dmg
-              release/*.zip
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -122,8 +108,7 @@ jobs:
   release:
     name: Draft release
     needs: [prepare, build]
-    # a missing mac build (github sometimes has no macos runner free and cancels the job)
-    # must not hold back the windows installer: release whatever was built
+    # releases only carry the windows installer (this fork is built for windows only)
     if: ${{ !cancelled() && needs.prepare.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
@@ -164,7 +149,7 @@ jobs:
             echo "### Installation"
             echo
             echo "- **Windows:** \`Liner-Setup-$VERSION.exe\` herunterladen und einfach über die vorhandene Version installieren. Einstellungen, Login und Bibliothek bleiben erhalten."
-            echo "- **Linux:** \`.deb\` oder \`.AppImage\`, **macOS:** \`.dmg\`."
+            echo "- Ab 2.2.2 genügt: Einstellungen → Über → **Nach Updates suchen** (mit gespeichertem GitHub-Token)."
           } > notes.md
           cat notes.md
 

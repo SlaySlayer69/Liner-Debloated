@@ -1,163 +1,138 @@
 <div align="center">
 
-# Liner
+# Liner Debloated
 
-**Modern desktop music streaming player with syllable-synced lyrics and reactive dynamic visuals.**
+**Persönliche Version des Musikplayers [Liner](https://github.com/tryliner/desktop): schlanker, mit Statistiken, Spotify-Sync und dem klassischen Design zum Umschalten.**
 
-[![CI](https://img.shields.io/github/actions/workflow/status/tryliner/desktop/ci.yml?branch=main&style=flat-square&label=CI&labelColor=0d0d10&logo=githubactions&logoColor=white)](https://github.com/tryliner/desktop/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/tryliner/desktop?style=flat-square&label=release&labelColor=0d0d10&color=7a4dff)](https://github.com/tryliner/desktop/releases/latest) [![Downloads](https://img.shields.io/github/downloads/tryliner/desktop/total?style=flat-square&label=downloads&labelColor=0d0d10&color=4d71ff)](https://github.com/tryliner/desktop/releases) [![Platforms](https://img.shields.io/badge/platforms-Windows%20·%20macOS%20·%20Linux-2ec4b6?style=flat-square&labelColor=0d0d10)](https://github.com/tryliner/desktop/releases/latest) [![Discussions](https://img.shields.io/github/discussions/tryliner/desktop?style=flat-square&label=discussions&labelColor=0d0d10&color=3ddc97)](https://github.com/tryliner/desktop/discussions) [![Discord](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2Fliner%3Fwith_counts%3Dtrue&query=%24.approximate_member_count&suffix=%20members&label=discord&style=flat-square&labelColor=0d0d10&color=5865f2&logo=discord&logoColor=white)](https://discord.gg/liner) [![License](https://img.shields.io/badge/license-source--available-534dff?style=flat-square&labelColor=0d0d10)](./LICENSE)
+[Funktionen](#was-anders-ist-als-im-original) • [Installation](#installation--updates) • [Einstellungen](#einstellungen-dieser-version) • [Entwicklung](#entwicklung) • [Original](#verhältnis-zum-original) • [Lizenz](#lizenz)
 
-[Preview](#preview) • [Architecture](#architecture) • [Getting Started](#getting-started) • [Building](#building) • [Docs](#docs) • [Contributing](#contributing) • [License](#license)
-
-<br/>
-
-<img src="./.github/assets/home.png" alt="Liner Home with My Wave" width="100%" />
-
-</div>
-
----
-
-## Preview
-
-<div align="center">
-  <table>
-    <tr>
-      <td align="center" width="50%">
-        <img src="./.github/assets/album-v2.png" alt="Liner Album Page" />
-        <br/>
-        <sub><b>Album</b></sub>
-      </td>
-      <td align="center" width="50%">
-        <img src="./.github/assets/lyrics-v2.png" alt="Liner Fullscreen Lyrics" />
-        <br/>
-        <sub><b>Fullscreen lyrics</b></sub>
-      </td>
-    </tr>
-  </table>
 </div>
 
 ---
 
 > [!NOTE]
-> Liner client connects to the official Liner API backend for music catalog, streaming playback, and synchronized lyrics.
+> Das hier ist ein privater Fork von [`tryliner/desktop`](https://github.com/tryliner/desktop) für den persönlichen, nicht-kommerziellen Gebrauch. Er nutzt die offiziellen Liner-Server und braucht ein Liner-Konto. Fertige Installer gibt es nur als **Release-Entwürfe**, die öffentlich nicht sichtbar sind (siehe [Lizenz](#lizenz)).
+
+Aktuelle Version: **2.2.2** (Windows)
 
 ---
 
-## Architecture
+## Was anders ist als im Original
 
-The renderer follows [Feature-Sliced Design](https://feature-sliced.design): imports only point down the layers (`app` → `widgets` → `features` → `entities` → `shared`).
+**Startseite**
 
-```
-liner/desktop/
-├── electron/
-│   ├── main.ts              # Main process: windows, IPC, updates, deep links
-│   ├── preload.ts           # Context bridge between the renderer and the main process
-│   ├── local-tracks/        # Imported audio files and the liner-local:// protocol
-│   ├── youtube/             # Helpers for the YouTube playback fallback
-│   ├── overlay.ts           # Floating overlay player window
-│   ├── discord.ts           # Discord Rich Presence
-│   ├── crypto.ts            # In-memory WebAssembly request signer
-│   └── signer.ts            # Embedded WebAssembly binary
-├── native/                  # Windows snap preview add-on
-├── src/
-│   ├── app/                 # App shell, routes, providers, global styles
-│   ├── widgets/             # Screen blocks: sidebar, header, player bar, fullscreen player, modals
-│   ├── features/            # player, lyrics, library, search, collection, settings, overlay, …
-│   ├── entities/            # track, playlist, artist, user
-│   ├── shared/              # API client, storage, UI kit, contracts, utilities
-│   ├── languages/           # Translations for 11 languages
-│   └── main.tsx             # Vite entry point
-├── docs/                    # Design, storage, privacy, translations, FAQ
-├── package.json
-└── vite.config.ts
-```
+- Ohne Daily Mixes, „Wird gerade gehört“ und „Meistgehört aller Zeiten“
+- **Statistiken** unter „Weiter geht's“: Wiedergabezeit pro Tag, Woche, Monat, Jahr und gesamt, dazu Top-Künstler, Top-Songs, Anzahl der Wiedergaben und Top-Genres, mit Blättern durch frühere Zeiträume
+
+**Bibliothek & Wiedergabe**
+
+- **Anheften** von Alben und Künstlern in der Seitenleiste (Playlists über die Pins des Originals)
+- **Radio** aus einer Playlist, einem Album oder Künstler: die eigenen Songs gemischt mit ähnlichen
+- **Vorschläge unter Playlists**: Klick spielt ab, Doppelklick fügt hinzu, mit Neu-laden-Button
+- **Song-Infos** im Drei-Punkte-Menü, inklusive Genre
+- **F11** für echtes Vollbild (Taskleiste verschwindet)
+
+**Spotify**
+
+- **Konto-Sync**: Lieblingssongs, Alben, gefolgte Künstler und Playlists (alle oder ausgewählte), mit Prüfung auf Änderungen alle paar Minuten. Braucht eine eigene Spotify-Entwickler-App, deren Besitzer Spotify Premium hat.
+- **Öffentliche Links ohne Anmeldung**: öffentliche Playlists und Alben per Link einfügen; Liner hält sie aktuell
+- Entfernt wird nur, was der Sync selbst hinzugefügt hat. Eigene Likes bleiben immer erhalten.
+- **„Doppelte Playlists aufräumen“** entfernt leere Kopien einer Playlist
+
+**Design** (alles umschaltbar, siehe unten)
+
+- Klassisches Layout: Logo in der oberen Leiste, durchgehende Seitenleiste
+- Fortschritt über den ganzen Player, gefärbt nach dem Cover
+- Weiß statt Akzentfarbe
+
+**Updates**
+
+- Updates kommen aus **diesem** Repository, nie aus dem Original, und lassen sich direkt in der App installieren
+- Jedes Update installiert sich über die alte Version; Einstellungen, Login und Bibliothek bleiben erhalten
+
+**Sonstiges**
+
+- F12 öffnet die Entwicklertools, praktisch zur Fehlersuche
 
 ---
 
-## Getting Started
+## Installation & Updates
 
-### Prerequisites
+1. Unter [Releases](https://github.com/SlaySlayer69/Liner-Debloated/releases) den neuesten Entwurf öffnen (nur mit Anmeldung als Repo-Besitzer sichtbar).
+2. `Liner-Setup-<version>.exe` herunterladen und installieren, auch einfach über eine ältere Version.
 
-- **Node.js** `v22+` and **pnpm** `v10+`
-- Windows 10/11, macOS or Linux
+**Updates in der App** (ab 2.2.2):
+
+1. Einen [Fine-grained Token](https://github.com/settings/personal-access-tokens/new) erstellen:
+   - Repository access: _Only select repositories_ → `Liner-Debloated`
+   - Permissions: _Contents_ → **Read and write**. GitHub zeigt Entwürfe nur mit Schreibrecht.
+2. In Liner unter **Einstellungen → Über** den Token speichern. Er wird verschlüsselt auf dem Gerät abgelegt.
+3. Liner sucht 8 Sekunden nach dem Start und danach alle 6 Stunden selbst nach Updates, oder sofort über „Nach Updates suchen“. Ein Update lädt mit Fortschrittsanzeige, installiert sich und startet Liner neu.
+
+**Wie Releases entstehen:** Jeder Pull Request, der in `main` gemergt wird, baut automatisch den Windows-Installer und legt einen Release-Entwurf an. Die Version zählt dabei selbst hoch (2.2.2 → 2.2.3 …). Über _Actions → Build & Release → Run workflow_ geht es auch von Hand.
 
 ---
 
-### Setup
+## Einstellungen dieser Version
+
+| Wo                       | Was                                                                                                                                               |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Darstellung → **Design** | „Neu“ / „Klassisch“ auf einmal, oder einzeln: klassisches Layout, Fortschritt über den ganzen Player, Weiß statt Akzentfarbe                      |
+| Darstellung              | Sprache, Theme, Akzentfarbe (ausgeblendet bei „Weiß statt Akzentfarbe“), Seitenleiste                                                             |
+| **Spotify**              | Konto verbinden, was synchronisiert wird, Playlist-Auswahl, öffentliche Links, Intervall, „Jetzt synchronisieren“, „Doppelte Playlists aufräumen“ |
+| **Über**                 | Version, Nach Updates suchen, GitHub-Token, Links zu diesem Repo und zum Original                                                                 |
+
+Neue Funktionen aus dem Original werden in diesem Fork so eingebaut, dass sie sich in den Einstellungen umschalten lassen.
+
+---
+
+## Entwicklung
+
+Voraussetzungen: **Node.js 22+**, **pnpm 10+**, Windows 10/11 zum Bauen des Installers.
 
 ```bash
-git clone https://github.com/tryliner/desktop.git
-cd desktop
+git clone https://github.com/SlaySlayer69/Liner-Debloated.git
+cd Liner-Debloated
 pnpm install
+
+pnpm dev                 # App mit Hot Reload
+pnpm check               # Lint, Format, Typen, Build, Tests (wie die CI)
+pnpm electron:build:win  # Windows-Installer nach release/
 ```
 
----
+Aufbau wie im Original ([Feature-Sliced Design](https://feature-sliced.design)). Eigene Teile dieser Version:
 
-### Running in Development
-
-```bash
-# Electron app with Vite hot reload
-pnpm dev
+```
+electron/
+├── spotify/             # Spotify-Anmeldung (PKCE), Token verschlüsselt im Hauptprozess
+└── fork-updater/        # Updates aus den Releases dieses Repos, Download & Installation
+src/features/
+├── spotify-sync/        # Sync-Engine, öffentliche Links, Aufräumen
+├── stats/               # Wiedergabe-Statistiken (lokal gespeichert)
+└── settings/            # u. a. Design-Schalter (designPrefsStore), Spotify-Tab
+.github/workflows/
+└── release.yml          # Merge → Windows-Build → Release-Entwurf
 ```
 
----
-
-## Testing
-
-```bash
-# Tests only
-pnpm test
-
-# Everything CI runs on a pull request: lint, format check, types, build, tests
-pnpm check
-```
+Weitere Doku: [Datenschutz](./docs/PRIVACY.md) (alles, was die App sendet, inklusive Spotify und Update-Prüfung), [Speicher](./docs/STORAGE.md), [Übersetzungen](./docs/I18N.md).
 
 ---
 
-## Building
+## Verhältnis zum Original
 
-```bash
-# Linux (AppImage & .deb)
-pnpm electron:build:linux
+- Neuerungen aus [`tryliner/desktop`](https://github.com/tryliner/desktop) werden regelmäßig übernommen. Einmal pro Woche wird geprüft, ob es dort etwas Neues gibt.
+- Änderungen des Originals, die das Aussehen betreffen, bleiben über die Design-Einstellungen abschaltbar.
+- Fehler, die auch im Original auftreten, gehören in dessen [Issues](https://github.com/tryliner/desktop/issues).
 
-# Windows (.exe installer)
-pnpm electron:build:win
-
-# macOS (.dmg & .zip, for both Intel and Apple Silicon)
-pnpm electron:build:mac
-```
-
-The macOS build produces `x64` (Intel) and `arm64` (Apple Silicon) packages. To build only one, add `--arm64` or `--x64`. Packages are placed in the `release/` directory.
+**Danke** an das Liner-Team und an [`@braccato/core`](https://github.com/better-lyrics/braccato), [Kawarp](https://github.com/better-lyrics/kawarp), [Solar Icons](https://solar-icons.com) und [MingCute Icons](https://www.mingcute.com).
 
 ---
 
-## Docs
+## Lizenz
 
-- [Storage](./docs/STORAGE.md): where data lives on your device and what "Clear cache" removes
-- [Privacy](./docs/PRIVACY.md): everything the app sends off your device
-- [Translations](./docs/I18N.md): adding strings, plurals and languages
-- [FAQ](./docs/FAQ.md): answers to the most common problems
+Es gilt die Lizenz des Originals, die **Liner Source-Available & Non-Commercial Contribution License** ([LICENSE](./LICENSE)):
 
----
+- **Erlaubt:** persönliche, nicht-kommerzielle Nutzung und eigene Builds
+- **Nicht erlaubt:** kommerzielle Verbreitung, öffentliche konkurrierende Forks, Builds gegen andere als die offiziellen Liner-Server
 
-## Contributing
-
-Bug fixes, small features, translations and docs fixes are welcome. Read [CONTRIBUTING.md](./CONTRIBUTING.md) and [AGENTS.md](./AGENTS.md) before you open a pull request, and report bugs with the [issue forms](https://github.com/tryliner/desktop/issues/new/choose). Questions and ideas go to [Discussions](https://github.com/tryliner/desktop/discussions), security issues to [SECURITY.md](./SECURITY.md). The [license](./LICENSE) limits what a fork is allowed to do.
-
----
-
-## Special Thanks
-
-- [`@braccato/core`](https://github.com/better-lyrics/braccato) & `@braccato/parsers` — Synced lyrics components and format parsers.
-- [Kawarp](https://github.com/better-lyrics/kawarp) — WebGL background shader the fullscreen background is based on.
-- [Solar Icons](https://solar-icons.com) & [MingCute Icons](https://www.mingcute.com) — Icon collections.
-
----
-
-## License
-
-Liner is distributed under the **Liner Source-Available & Non-Commercial Contribution License**.
-
-- **Allowed**: Personal non-commercial usage, local builds, and upstream contributions.
-- **Prohibited**: Commercial distribution, public competing forks, extracting core algorithms for third-party products, or running any build (a private one included) against servers other than the official Liner services.
-
-See [LICENSE](./LICENSE) for details.
+Deshalb gibt es fertige Installer nur als nicht öffentliche Release-Entwürfe, und ein Gastmodus ohne Liner-Konto ist nicht eingebaut.
