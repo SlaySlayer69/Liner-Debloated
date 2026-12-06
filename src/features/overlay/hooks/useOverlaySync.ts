@@ -16,7 +16,10 @@ import type { OverlayAction, OverlayStatePayload } from "../contracts";
 import { useOverlaySettingsStore } from "../store/overlaySettingsStore";
 import { useShortcutsStore } from "@/features/shortcuts/store/shortcutsStore";
 import { useLyricsStore } from "@/features/lyrics/store/lyricsStore";
-import { useAccentStore } from "@/features/settings/store/accentStore";
+import {
+  accentTones,
+  useAccentStore,
+} from "@/features/settings/store/accentStore";
 import { useDesignPrefsStore } from "@/features/settings/store/designPrefsStore";
 import { toOverlayLyrics } from "../lib/overlayLyrics";
 
@@ -47,18 +50,24 @@ export function useOverlaySync() {
   const syncedLines = useLyricsStore((s) => s.syncedLines);
   const lyricsTrackId = useLyricsStore((s) => s.currentLyricsTrackId);
   const currentTrackId = currentTrack?.id;
+  const showLyrics = useOverlaySettingsStore((s) => s.showLyrics);
   const overlayLyrics = useMemo(
     () =>
-      currentTrackId && lyricsTrackId === currentTrackId
+      showLyrics && currentTrackId && lyricsTrackId === currentTrackId
         ? toOverlayLyrics(currentTrackId, syncedLines)
         : null,
-    [currentTrackId, lyricsTrackId, syncedLines],
+    [showLyrics, currentTrackId, lyricsTrackId, syncedLines],
   );
   const mascot = useOverlaySettingsStore((s) => s.mascot);
-  const chosenAccent = useAccentStore((s) => s.accent);
+  const accentChoice = useAccentStore((s) => s.accent);
   const classicColors = useDesignPrefsStore((s) => s.classicColors);
   // the classic look has no accent: the overlay heart stays white like the app
-  const accent = classicColors ? "#FFFFFF" : chosenAccent;
+  const accent = classicColors
+    ? "#FFFFFF"
+    : accentTones(accentChoice, true).fill;
+  const openMainOnDoubleClick = useOverlaySettingsStore(
+    (s) => s.openMainOnDoubleClick,
+  );
   const sentPositionRef = useRef<SentPosition | null>(null);
   const lastUnmutedLevelRef = useRef(DEFAULT_UNMUTE_LEVEL);
   const [seekTick, setSeekTick] = useState(0);
@@ -80,6 +89,8 @@ export function useOverlaySync() {
       shortcut: s.shortcut,
       autoShowOnMinimize: s.autoShowOnMinimize,
       alwaysOnTop: s.alwaysOnTop,
+      autoShowOnBlur: s.autoShowOnBlur,
+      rememberPosition: s.rememberPosition,
     });
   }, []);
 
@@ -251,6 +262,7 @@ export function useOverlaySync() {
       lyrics: overlayLyrics,
       mascot,
       accent,
+      openMainOnDoubleClick,
     };
 
     sentPositionRef.current = {
@@ -273,5 +285,6 @@ export function useOverlaySync() {
     overlayLyrics,
     mascot,
     accent,
+    openMainOnDoubleClick,
   ]);
 }

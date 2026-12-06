@@ -1,10 +1,5 @@
 import { api, ApiError } from "@/shared/api";
-import type {
-  ArtistSnapshotInput,
-  CollectionSnapshotInput,
-  SearchResult,
-  Track,
-} from "@/shared/contracts";
+import type { SearchResult, Track } from "@/shared/contracts";
 import {
   artistsMatch,
   cleanTitle,
@@ -162,20 +157,8 @@ export const linerTarget: LinerTarget = {
         : await api.listSavedCollections("albums");
     return new Set(items.map((entry) => entry.id));
   },
-  async saveCollection(type, item) {
-    if (type === "artists")
-      await api.saveCollection(
-        "artists",
-        item.id,
-        item.snapshot as ArtistSnapshotInput,
-      );
-    else
-      await api.saveCollection(
-        "albums",
-        item.id,
-        item.snapshot as CollectionSnapshotInput,
-      );
-  },
+  // the api reads the album or artist itself, the id is all it takes
+  saveCollection: (type, item) => api.saveCollection(type, item.id),
   removeCollection: (type, id) => api.removeCollection(type, id),
 
   async createPlaylist(title, description) {

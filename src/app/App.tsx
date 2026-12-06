@@ -6,6 +6,7 @@ import {
   RootErrorBoundary,
   GlobalTooltip,
   WindowAnimationContainer,
+  OverlayScrollbar,
 } from "@/shared/ui";
 import { useWindowDrag } from "@/shared/hooks";
 import { useEffect } from "react";
@@ -19,6 +20,7 @@ import { useTouchBarSync } from "@/features/touchbar";
 import { useOverlaySync } from "@/features/overlay";
 import { useDiscordLinkWarmup, useDiscordSync } from "@/features/discord";
 import { useSpotifySync } from "@/features/spotify-sync";
+import { useDesignPrefsStore } from "@/features/settings/store/designPrefsStore";
 import { AppRoutes } from "./routes";
 import DeeplinkHandler from "./DeeplinkHandler";
 import EnvironmentWarning from "./EnvironmentWarning";
@@ -71,6 +73,12 @@ function DiscordSync() {
   return null;
 }
 
+// the overlay scrollbar is newer than the classic look, which had none
+function ScrollbarSwitch() {
+  const classic = useDesignPrefsStore((state) => state.classicScrollbars);
+  return classic ? null : <OverlayScrollbar />;
+}
+
 function SpotifySync() {
   useSpotifySync();
   return null;
@@ -100,6 +108,7 @@ export default function App() {
           <I18nProvider>
             <ToastProvider>
               <RealtimeSync />
+              <ScrollbarSwitch />
               <NotificationToastBridge />
               <RootErrorBoundary>
                 <WindowAnimationContainer>
