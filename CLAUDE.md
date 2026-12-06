@@ -8,7 +8,9 @@ Read and follow `AGENTS.md` and `CONTRIBUTING.md` before any analysis or code ch
 
 Rules from the fork's owner; they take precedence over upstream conventions where they differ.
 
-- Talk to the owner in German.
+- Talk to the owner in German (answers, explanations, PR texts).
+- The app's own languages are mainly **English and German**: every new user-facing string goes into
+  `src/languages/locales/en.json` **and** `de.json` (other languages fall back to English).
 - **Keep `README.md` current with every change**: features, the settings table, the current version, the
   release/update steps. A pull request that changes behaviour updates the README in the same PR.
 - **New upstream features and design changes are merged behind a switch in the app settings** (usually
