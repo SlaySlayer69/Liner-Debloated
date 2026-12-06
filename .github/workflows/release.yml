@@ -114,10 +114,13 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Download artifacts
+      # with a single artifact the action unpacks straight into `path`, so name the
+      # folder explicitly: the steps below expect artifacts/<artifact>/<file>
+      - name: Download the windows installer
         uses: actions/download-artifact@v8
         with:
-          path: artifacts
+          name: windows-installer
+          path: artifacts/windows-installer
 
       - name: Require the windows installer
         run: |
