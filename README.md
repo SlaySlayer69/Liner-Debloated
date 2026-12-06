@@ -13,7 +13,7 @@
 > [!NOTE]
 > Das hier ist ein privater Fork von [`tryliner/desktop`](https://github.com/tryliner/desktop) für den persönlichen, nicht-kommerziellen Gebrauch. Er nutzt die offiziellen Liner-Server und braucht ein Liner-Konto. Fertige Installer gibt es nur als **Release-Entwürfe**, die öffentlich nicht sichtbar sind (siehe [Lizenz](#lizenz)).
 
-Aktuelle Version: **2.2.2** (Windows)
+Aktuelle Version: **2.2.4** (Windows), auf dem Stand des Originals vom 6. Dezember 2026
 
 ---
 
@@ -44,6 +44,9 @@ Aktuelle Version: **2.2.2** (Windows)
 - Klassisches Layout: Logo in der oberen Leiste, durchgehende Seitenleiste
 - Fortschritt über den ganzen Player, gefärbt nach dem Cover
 - Weiß statt Akzentfarbe
+- Einfache Popups (Suche, Equalizer, Geschwindigkeit blenden nur ein)
+- Keine Scrollbalken
+- Neues aus dem Original einzeln abschaltbar: Ankündigungen des Liner-Teams, neueste Veröffentlichung auf Künstlerseiten
 
 **Updates**
 
@@ -75,12 +78,13 @@ Aktuelle Version: **2.2.2** (Windows)
 
 ## Einstellungen dieser Version
 
-| Wo                       | Was                                                                                                                                               |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Darstellung → **Design** | „Neu“ / „Klassisch“ auf einmal, oder einzeln: klassisches Layout, Fortschritt über den ganzen Player, Weiß statt Akzentfarbe                      |
-| Darstellung              | Sprache, Theme, Akzentfarbe (ausgeblendet bei „Weiß statt Akzentfarbe“), Seitenleiste                                                             |
-| **Spotify**              | Konto verbinden, was synchronisiert wird, Playlist-Auswahl, öffentliche Links, Intervall, „Jetzt synchronisieren“, „Doppelte Playlists aufräumen“ |
-| **Über**                 | Version, Nach Updates suchen, GitHub-Token, Links zu diesem Repo und zum Original                                                                 |
+| Wo                                     | Was                                                                                                                                                               |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Darstellung → **Design**               | „Neu“ / „Klassisch“ auf einmal, oder einzeln: klassisches Layout, Fortschritt über den ganzen Player, Weiß statt Akzentfarbe, einfache Popups, keine Scrollbalken |
+| Darstellung → **Neu aus dem Original** | Ankündigungen, neueste Veröffentlichung auf Künstlerseiten                                                                                                        |
+| Darstellung                            | Sprache, Theme, Akzentfarbe (ausgeblendet bei „Weiß statt Akzentfarbe“), Seitenleiste                                                                             |
+| **Spotify**                            | Konto verbinden, was synchronisiert wird, Playlist-Auswahl, öffentliche Links, Intervall, „Jetzt synchronisieren“, „Doppelte Playlists aufräumen“                 |
+| **Über**                               | Version, Nach Updates suchen, GitHub-Token, Links zu diesem Repo und zum Original                                                                                 |
 
 Neue Funktionen aus dem Original werden in diesem Fork so eingebaut, dass sie sich in den Einstellungen umschalten lassen.
 

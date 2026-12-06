@@ -282,6 +282,26 @@ const SETTING_ITEMS: { tabId: TabId; titleKey: string; descKey?: string }[] = [
     titleKey: "settings.design.colors.title",
     descKey: "settings.design.colors.description",
   },
+  {
+    tabId: "Appearance",
+    titleKey: "settings.design.popups.title",
+    descKey: "settings.design.popups.description",
+  },
+  {
+    tabId: "Appearance",
+    titleKey: "settings.design.scrollbars.title",
+    descKey: "settings.design.scrollbars.description",
+  },
+  {
+    tabId: "Appearance",
+    titleKey: "settings.design.announcements.title",
+    descKey: "settings.design.announcements.description",
+  },
+  {
+    tabId: "Appearance",
+    titleKey: "settings.design.latest_release.title",
+    descKey: "settings.design.latest_release.description",
+  },
 
   // Storage
   {
