@@ -3,10 +3,16 @@ import { useTheme } from "next-themes";
 import { useTranslation, LOCALE_OPTIONS } from "@/languages";
 import { MenuSelect, ToggleSwitch } from "@/shared/ui";
 import { revealThemeChange } from "@/shared/lib";
-import { SegmentedControl, SettingRow, SettingSection } from "../controls";
+import {
+  SegmentedControl,
+  SettingBlock,
+  SettingRow,
+  SettingSection,
+} from "../controls";
 import { AccentPicker } from "./AccentPicker";
 import { DesignSection } from "./DesignSection";
 import { useDesignPrefsStore } from "../../store/designPrefsStore";
+import { ThemePicker, type ThemeMode } from "./ThemePicker";
 import { useAccentStore } from "../../store/accentStore";
 import { useSidebarPrefsStore } from "@/features/library";
 
@@ -51,11 +57,12 @@ function SidebarSection({ searchQuery }: { searchQuery?: string }) {
 
 let rememberBoundsCache: boolean | null = null;
 
-type ThemeMode = "system" | "light" | "dark";
-
 export function AppearanceTab({ searchQuery }: { searchQuery?: string }) {
   const { t, locale, setLocale } = useTranslation();
   const classicColors = useDesignPrefsStore((state) => state.classicColors);
+  const classicThemePicker = useDesignPrefsStore(
+    (state) => state.classicThemePicker,
+  );
   const { theme, setTheme } = useTheme();
   const electron = typeof window !== "undefined" ? window.linerElectron : null;
   const [rememberWindowBounds, setRememberWindowBoundsState] = useState(
@@ -137,21 +144,38 @@ export function AppearanceTab({ searchQuery }: { searchQuery?: string }) {
           }
         />
 
-        <SettingRow
-          title={t("settings.theme.title")}
-          description={t("settings.theme.description")}
-          titleKey="settings.theme.title"
-          descKey="settings.theme.description"
-          searchQuery={searchQuery}
-          control={
-            <SegmentedControl<ThemeMode>
+        {classicThemePicker ? (
+          <SettingRow
+            title={t("settings.theme.title")}
+            description={t("settings.theme.description")}
+            titleKey="settings.theme.title"
+            descKey="settings.theme.description"
+            searchQuery={searchQuery}
+            control={
+              <SegmentedControl<ThemeMode>
+                options={themeOptions}
+                value={(theme as ThemeMode | undefined) ?? "system"}
+                onChange={changeTheme}
+                ariaLabel={t("settings.theme.title")}
+              />
+            }
+          />
+        ) : (
+          <SettingBlock
+            title={t("settings.theme.title")}
+            description={t("settings.theme.description")}
+            titleKey="settings.theme.title"
+            descKey="settings.theme.description"
+            searchQuery={searchQuery}
+          >
+            <ThemePicker
               options={themeOptions}
               value={(theme as ThemeMode | undefined) ?? "system"}
               onChange={changeTheme}
-              ariaLabel={t("settings.theme.title")}
+              label={t("settings.theme.title")}
             />
-          }
-        />
+          </SettingBlock>
+        )}
 
         {/* the classic colours have no accent to pick */}
         {!classicColors && (

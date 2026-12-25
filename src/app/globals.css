@@ -306,11 +306,19 @@ body {
   height: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+  /* geometricPrecision: subpixel glyph positioning and no hinting in Chromium,
+     so Windows text is not snapped to the pixel grid */
+  text-rendering: geometricPrecision;
   font-optical-sizing: auto;
   font-kerning: normal;
   /* no faux bold or italic when a weight is missing */
   font-synthesis: none;
+}
+
+/* settings > appearance > design: the text rendering before the geometric one */
+html[data-classic-text],
+html[data-classic-text] body {
+  text-rendering: optimizeLegibility;
 }
 
 /* Hide scrollbar for Chrome, Safari and Opera */
@@ -329,6 +337,18 @@ input,
 textarea,
 [contenteditable="true"] {
   user-select: text;
+}
+
+html:not([data-classic-selection])
+  :is(input, textarea, [contenteditable="true"]) {
+  caret-color: var(--accent-brand);
+}
+
+html:not([data-classic-selection]) ::selection {
+  background-color: var(--accent-brand);
+  color: var(--btn-primary-text);
+  text-decoration: underline 2px
+    color-mix(in srgb, var(--btn-primary-text) 50%, transparent);
 }
 
 /* Hide Edge / IE / Chromium native password reveal button and clear button */

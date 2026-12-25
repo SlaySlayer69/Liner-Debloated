@@ -584,6 +584,24 @@
     "back": "Назад",
     "tracks": "треків",
     "queue_saved": "Чергу збережено",
+    "room": {
+      "title": "Кімната {name}",
+      "copy_link": "Скопіювати посилання",
+      "members": "Учасники",
+      "host": "Хост",
+      "remove_member": "Прибрати з кімнати",
+      "give_control": "Дати керування",
+      "revoke_control": "Забрати керування",
+      "has_control": "Керує",
+      "listening_one": "{count} слухає",
+      "listening_few": "{count} слухають",
+      "listening_many": "{count} слухають",
+      "listening_other": "{count} слухають",
+      "control_shared": "Учасники можуть керувати відтворенням",
+      "control_host_only": "Відтворенням керуєш лише ти",
+      "invite": "Запросити",
+      "end": "Завершити"
+    },
     "instrumental": "♪ інструментал",
     "no_lyrics_found": "Схоже, для цього треку поки немає тексту.",
     "close_fullscreen": "Закрити повноекранний режим",
@@ -902,6 +920,7 @@
     },
     "youtube": {
       "description": "Увійдіть в акаунт YouTube, щоб уникнути помилок відтворення.",
+      "section_account": "Акаунт",
       "section_playback": "Відтворення",
       "account_playback": {
         "title": "Відтворення через акаунт",
@@ -958,11 +977,11 @@
         "description": "Зберігати статус у Discord з індикатором паузи при зупинці музики."
       },
       "show_button": {
-        "title": "Кнопка «Слухати в Liner»",
+        "title": "Кнопка «Listen on Liner»",
         "description": "Додавати інтерактивну кнопку з посиланням на трек у Liner."
       },
       "show_download_button": {
-        "title": "Кнопка «Завантажити Liner»",
+        "title": "Кнопка «Download Liner»",
         "description": "Додавати кнопку з посиланням на tryliner.fun для завантаження додатку."
       },
       "status": {
@@ -1049,6 +1068,10 @@
     "language": {
       "label": "Мова",
       "description": "Виберіть мову інтерфейсу"
+    },
+    "popup_morph": {
+      "title": "Попапи виростають із кнопки",
+      "description": "Пошук, еквалайзер і швидкість розкриваються з натиснутої кнопки. Якщо вимкнути, вони просто плавно з'являтимуться."
     },
     "remember_window_bounds": {
       "title": "Запам'ятовувати розмір і положення вікна",
@@ -1256,6 +1279,11 @@
       "vhs": "Chrome"
     },
     "audio": {
+      "output_device": {
+        "title": "Пристрій виведення звуку",
+        "description": "Обери, де Liner відтворює звук.",
+        "system_default": "Системний за замовчуванням"
+      },
       "pause_on_device_change": {
         "title": "Пауза при зміні пристрою",
         "description": "Автоматично ставити відтворення на паузу при зміні аудіопристрою."
@@ -2138,6 +2166,17 @@
     "online": "У мережі",
     "by": "{artist}",
     "paused": "На паузі"
+  },
+  "share": {
+    "empty_text": "Додай друзів, щоб надсилати їм музику",
+    "send": "Надіслати",
+    "sent": "Надіслано",
+    "open": "Відкрити",
+    "kind_track": "Трек",
+    "kind_album": "Альбом",
+    "kind_playlist": "Плейлист",
+    "kind_artist": "Артист",
+    "kind_profile": "Профіль"
   },
   "track_info": {
     "menu": "Про трек",

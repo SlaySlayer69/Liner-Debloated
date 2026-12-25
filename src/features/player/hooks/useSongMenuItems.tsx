@@ -15,6 +15,7 @@ import {
 import { ShareForwardLine } from "@mingcute/react";
 import type { DropdownMenuItem } from "@/shared/ui/DropdownMenu";
 import type { HiddenKind } from "@/shared/api";
+import type { TrackArtist } from "@/shared/types";
 import { playerEngine } from "../engine/playerEngine";
 import { playCollectionRadio } from "../engine/playCollectionRadio";
 import {
@@ -30,7 +31,7 @@ import {
   sidebarPinHref,
   type SidebarPinKind,
 } from "@/features/navigation/store/sidebarPinsStore";
-import { buildShareUrl } from "@/shared/utils/share";
+import { openShare } from "@/features/share/store/shareStore";
 import { isLocalTrackId } from "@/shared/media/local";
 import { useIsTrackCached } from "@/features/library/cached/hooks/useIsTrackCached";
 import { removeTrackFromCache } from "@/shared/utils/cacheManager";
@@ -56,6 +57,8 @@ export interface SongMenuContext {
   id?: string;
   title: string;
   artists: string;
+  artistId?: string;
+  artistList?: TrackArtist[];
   coverUrl: string;
   duration?: string;
   durationMs?: number;
@@ -75,6 +78,8 @@ export function useSongMenuItems(ctx: SongMenuContext): DropdownMenuItem[] {
     id,
     title,
     artists,
+    artistId,
+    artistList,
     coverUrl,
     duration,
     durationMs,
@@ -235,15 +240,14 @@ export function useSongMenuItems(ctx: SongMenuContext): DropdownMenuItem[] {
 
   const handleShare = useCallback(() => {
     if (!id) return;
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      const type =
-        (searchType as "track" | "album" | "artist" | "playlist") || "track";
-      void navigator.clipboard.writeText(buildShareUrl(type, id));
-      showToast(t("common.link_copied"), "checkmark", {
-        description: artists ? `${title} — ${artists}` : title,
-      });
-    }
-  }, [id, searchType, title, artists, t]);
+    openShare({
+      kind: searchType || "track",
+      itemId: id,
+      title,
+      subtitle: artists,
+      artworkUrl: coverUrl,
+    });
+  }, [id, searchType, title, artists, coverUrl]);
 
   const buildMenu = useCallback((): DropdownMenuItem[] => {
     const isTrack = searchType === "track" || !searchType;
@@ -272,6 +276,8 @@ export function useSongMenuItems(ctx: SongMenuContext): DropdownMenuItem[] {
                 id,
                 title,
                 artists,
+                artistId,
+                artistList,
                 coverUrl,
                 durationMs: durationMs ?? 0,
                 playCount: 0,
@@ -288,6 +294,8 @@ export function useSongMenuItems(ctx: SongMenuContext): DropdownMenuItem[] {
                 id,
                 title,
                 artists,
+                artistId,
+                artistList,
                 coverUrl,
                 durationMs: durationMs ?? 0,
                 playCount: 0,
@@ -304,6 +312,8 @@ export function useSongMenuItems(ctx: SongMenuContext): DropdownMenuItem[] {
                 id,
                 title,
                 artists,
+                artistId,
+                artistList,
                 coverUrl,
                 durationMs: durationMs ?? 0,
                 playCount: 0,
@@ -384,6 +394,8 @@ export function useSongMenuItems(ctx: SongMenuContext): DropdownMenuItem[] {
               id,
               title,
               artists,
+              artistId,
+              artistList,
               coverUrl,
               durationMs: durationMs ?? 0,
               playCount: 0,
@@ -400,6 +412,8 @@ export function useSongMenuItems(ctx: SongMenuContext): DropdownMenuItem[] {
               id,
               title,
               artists,
+              artistId,
+              artistList,
               coverUrl,
               durationMs: durationMs ?? 0,
               playCount: 0,
@@ -416,6 +430,8 @@ export function useSongMenuItems(ctx: SongMenuContext): DropdownMenuItem[] {
               id,
               title,
               artists,
+              artistId,
+              artistList,
               coverUrl,
               durationMs: durationMs ?? 0,
               playCount: 0,
@@ -524,6 +540,8 @@ export function useSongMenuItems(ctx: SongMenuContext): DropdownMenuItem[] {
     id,
     title,
     artists,
+    artistId,
+    artistList,
     coverUrl,
     duration,
     durationMs,
