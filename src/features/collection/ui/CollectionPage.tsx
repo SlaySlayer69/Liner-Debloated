@@ -1,5 +1,6 @@
 import { Link, Navigate, useLocation, useSearchParams } from "react-router-dom";
 import { isUserPlaylistId } from "@/shared/contracts";
+import { isPersonalYoutubeSystemPlaylist } from "@/shared/youtube";
 import PlayIcon from "@/shared/ui/PlayIcon";
 import {
   useCallback,
@@ -47,7 +48,7 @@ import {
 import type { Track } from "@/shared/types";
 import { useTranslation } from "@/languages";
 import { useModalStore } from "@/features/library";
-import { buildShareUrl } from "@/shared/utils/share";
+import { openShare } from "@/features/share/store/shareStore";
 import { useExternalItems } from "@/features/library/hooks";
 import { useCollection } from "../hooks/useCollection";
 import { readCollectionPreview } from "../lib/collectionPreview";
@@ -117,6 +118,9 @@ function CollectionContent() {
         }
       : null,
   );
+  const isPersonalYoutube =
+    entityType === "playlist" && isPersonalYoutubeSystemPlaylist(decodedId);
+  const canSaveToLibrary = !isPersonalYoutube || inLibrary;
 
   const [imagesLoaded, setImagesLoaded] = useState(() => !loading && !!data);
   const [skeletonExited, setSkeletonExited] = useState(
@@ -287,12 +291,15 @@ function CollectionContent() {
   };
 
   const handleShare = () => {
-    if (typeof navigator !== "undefined" && navigator.clipboard && decodedId) {
-      navigator.clipboard.writeText(buildShareUrl(entityType, decodedId));
-      toast(t("common.link_copied"), "checkmark", {
-        description: data?.title || undefined,
-      });
-    }
+    if (!decodedId) return;
+    openShare({
+      kind: entityType,
+      itemId: decodedId,
+      title: data?.title ?? "",
+      subtitle:
+        data?.author ?? data?.artists?.map((artist) => artist.name).join(", "),
+      artworkUrl: data?.coverUrl,
+    });
   };
 
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -525,18 +532,22 @@ function CollectionContent() {
                                 );
                               },
                             },
-                            {
-                              id: "library",
-                              icon: inLibrary ? (
-                                <FolderCheckFill size={16} />
-                              ) : (
-                                <NewFolderLine size={16} />
-                              ),
-                              label: inLibrary
-                                ? t("common.remove_from_library")
-                                : t("common.save_to_library"),
-                              onClick: handleSaveToLibrary,
-                            },
+                            ...(canSaveToLibrary
+                              ? [
+                                  {
+                                    id: "library",
+                                    icon: inLibrary ? (
+                                      <FolderCheckFill size={16} />
+                                    ) : (
+                                      <NewFolderLine size={16} />
+                                    ),
+                                    label: inLibrary
+                                      ? t("common.remove_from_library")
+                                      : t("common.save_to_library"),
+                                    onClick: handleSaveToLibrary,
+                                  },
+                                ]
+                              : []),
                             ...(isAlbum && data.tracks.length > 0
                               ? [
                                   {
@@ -547,12 +558,16 @@ function CollectionContent() {
                                   },
                                 ]
                               : []),
-                            {
-                              id: "share",
-                              icon: <ShareForwardLine size={16} />,
-                              label: t("common.share"),
-                              onClick: handleShare,
-                            },
+                            ...(!isPersonalYoutube
+                              ? [
+                                  {
+                                    id: "share",
+                                    icon: <ShareForwardLine size={16} />,
+                                    label: t("common.share"),
+                                    onClick: handleShare,
+                                  },
+                                ]
+                              : []),
                             ...(pinItem ? [pinItem] : []),
                           ]}
                         />

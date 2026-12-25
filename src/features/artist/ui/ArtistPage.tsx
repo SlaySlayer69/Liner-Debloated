@@ -35,7 +35,6 @@ import { playerEngine } from "@/features/player";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Track } from "@/shared/types";
 import {
-  useToast,
   HERO_SUBTITLE_CLASS,
   HERO_BUTTON_CLASS,
   HERO_GLASS_BUTTON_CLASS,
@@ -43,13 +42,14 @@ import {
 } from "@/shared/ui";
 import { useTranslation } from "@/languages";
 import { useModalStore } from "@/features/library";
-import { buildShareUrl } from "@/shared/utils/share";
+import { openShare } from "@/features/share/store/shareStore";
 import { useExternalItems } from "@/features/library/hooks";
 import ArtistAboutText from "./ArtistAboutText";
 import ArtistLink from "./ArtistLink";
 import ArtistBanner from "./ArtistBanner";
 import ArtistProfileModal from "./ArtistProfileModal";
 import ArtistPageSkeleton from "./ArtistPageSkeleton";
+import { showToast } from "@/shared/ui/Toast";
 import LatestReleaseCard from "./LatestReleaseCard";
 import { useDesignPrefsStore } from "@/features/settings/store/designPrefsStore";
 import { useArtist } from "../hooks/useArtist";
@@ -119,7 +119,7 @@ function newestRelease<T extends { releaseDate?: string }>(
 }
 
 function ArtistContent() {
-  const { t, locale } = useTranslation();
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const id = searchParams.get("id");
 
@@ -226,8 +226,6 @@ function ArtistContent() {
     void playerEngine.playShuffled(data.tracks, data.title, data.coverUrl);
   }, [data]);
 
-  const { toast } = useToast();
-
   const handleSaveToLibrary = () => {
     if (!data || !id) return;
     const decoded = decodeURIComponent(id);
@@ -257,7 +255,7 @@ function ArtistContent() {
       imageUrl: data.coverUrl || undefined,
       href: sidebarPinHref("artist", decodedId),
     });
-    toast(
+    showToast(
       pinned
         ? t("common.pinned_to_sidebar")
         : t("common.unpinned_from_sidebar"),
@@ -267,12 +265,13 @@ function ArtistContent() {
   };
 
   const handleShare = () => {
-    if (typeof navigator !== "undefined" && navigator.clipboard && decodedId) {
-      navigator.clipboard.writeText(buildShareUrl("artist", decodedId));
-      toast(t("common.link_copied"), "checkmark", {
-        description: data?.title || undefined,
-      });
-    }
+    if (!decodedId) return;
+    openShare({
+      kind: "artist",
+      itemId: decodedId,
+      title: data?.title ?? "",
+      artworkUrl: data?.coverUrl,
+    });
   };
 
   if (!loading && !data) {
@@ -331,16 +330,7 @@ function ArtistContent() {
             {plays && <span className="shrink-0 whitespace-pre">, </span>}
           </>
         )}
-        {plays && (
-          <span
-            className="shrink-0 whitespace-nowrap"
-            title={t("artist.plays", {
-              count: new Intl.NumberFormat(locale).format(track.plays ?? 0),
-            })}
-          >
-            {plays}
-          </span>
-        )}
+        {plays && <span className="shrink-0 whitespace-nowrap">{plays}</span>}
       </>
     );
   };

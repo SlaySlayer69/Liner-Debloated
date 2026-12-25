@@ -23,7 +23,7 @@ describe("withOpenCors", () => {
     const headers = {
       "access-control-allow-origin": ["http://localhost:5173"],
       "access-control-allow-credentials": ["true"],
-      "access-control-allow-headers": ["content-type,x-liner-signature"],
+      "access-control-allow-headers": ["content-type,x-liner-platform"],
     };
     const preflight = withOpenCors(headers, "OPTIONS", true);
     expect(preflight.responseHeaders).toEqual(headers);
@@ -94,7 +94,7 @@ describe("withOpenCors on an edge refusal", () => {
     const { responseHeaders, statusLine } = withOpenCors(
       {
         "access-control-allow-origin": ["http://localhost:5173"],
-        "access-control-allow-headers": ["authorization,x-liner-signature"],
+        "access-control-allow-headers": ["authorization,x-liner-platform"],
       },
       "OPTIONS",
       true,
@@ -107,7 +107,7 @@ describe("withOpenCors on an edge refusal", () => {
       "true",
     ]);
     expect(responseHeaders["access-control-allow-headers"]).toEqual([
-      "authorization,x-liner-signature",
+      "authorization,x-liner-platform",
     ]);
     expect(statusLine).toBe("HTTP/1.1 200 OK");
   });
@@ -134,6 +134,8 @@ describe("withOpenCors on an edge refusal", () => {
 describe("keepsOwnCors", () => {
   it("keeps cors only for liner hosts and the dev loopback", () => {
     expect(keepsOwnCors("https://api.tryliner.fun/v1/auth/login")).toBe(true);
+    expect(keepsOwnCors("https://api.liner.wtf/v1/charts/albums")).toBe(true);
+    expect(keepsOwnCors("https://liner.wtf.evil.example/")).toBe(false);
     expect(
       keepsOwnCors("https://rr4---sn-x.googlevideo.com/videoplayback"),
     ).toBe(false);
@@ -151,6 +153,7 @@ describe("needsOpenCors", () => {
       true,
     );
     expect(needsOpenCors("https://api.tryliner.fun/v1/me")).toBe(true);
+    expect(needsOpenCors("https://api.liner.wtf/v1/me")).toBe(true);
     expect(needsOpenCors("https://cf-hls-media.sndcdn.com/a.m3u8")).toBe(true);
     expect(
       needsOpenCors("https://itunes.apple.com/search?term=a&entity=song"),

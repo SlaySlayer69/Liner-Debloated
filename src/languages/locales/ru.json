@@ -591,6 +591,24 @@
     "back": "Назад",
     "tracks": "треков",
     "queue_saved": "Очередь сохранена",
+    "room": {
+      "title": "Комната {name}",
+      "copy_link": "Скопировать ссылку",
+      "members": "Участники",
+      "host": "Хост",
+      "remove_member": "Убрать из комнаты",
+      "give_control": "Дать управление",
+      "revoke_control": "Забрать управление",
+      "has_control": "Управляет",
+      "listening_one": "{count} слушает",
+      "listening_few": "{count} слушают",
+      "listening_many": "{count} слушают",
+      "listening_other": "{count} слушают",
+      "control_shared": "Участники могут управлять воспроизведением",
+      "control_host_only": "Воспроизведением управляешь только ты",
+      "invite": "Пригласить",
+      "end": "Завершить"
+    },
     "instrumental": "♪ инструментал",
     "no_lyrics_found": "Похоже, для этого трека пока нет текста.",
     "close_fullscreen": "Закрыть полноэкранный режим",
@@ -909,6 +927,7 @@
     },
     "youtube": {
       "description": "Войдите в аккаунт YouTube, чтобы избежать ошибок воспроизведения.",
+      "section_account": "Аккаунт",
       "section_playback": "Воспроизведение",
       "account_playback": {
         "title": "Воспроизведение через аккаунт",
@@ -965,11 +984,11 @@
         "description": "Сохранять статус в Discord с индикатором паузы при остановке музыки."
       },
       "show_button": {
-        "title": "Кнопка «Слушать в Liner»",
+        "title": "Кнопка «Listen on Liner»",
         "description": "Добавлять интерактивную кнопку со ссылкой на трек в Liner."
       },
       "show_download_button": {
-        "title": "Кнопка «Скачать Liner»",
+        "title": "Кнопка «Download Liner»",
         "description": "Добавлять интерактивную кнопку со ссылкой на tryliner.fun для загрузки приложения."
       },
       "status": {
@@ -1056,6 +1075,10 @@
     "language": {
       "label": "Язык",
       "description": "Выберите язык интерфейса"
+    },
+    "popup_morph": {
+      "title": "Попапы вырастают из кнопки",
+      "description": "Поиск, эквалайзер и скорость раскрываются из нажатой кнопки. Если выключить, они будут просто плавно появляться."
     },
     "remember_window_bounds": {
       "title": "Запоминать размер и положение окна",
@@ -2169,6 +2192,17 @@
     "online": "В сети",
     "by": "{artist}",
     "paused": "На паузе"
+  },
+  "share": {
+    "empty_text": "Добавь друзей, чтобы отправлять им музыку",
+    "send": "Отправить",
+    "sent": "Отправлено",
+    "open": "Открыть",
+    "kind_track": "Трек",
+    "kind_album": "Альбом",
+    "kind_playlist": "Плейлист",
+    "kind_artist": "Артист",
+    "kind_profile": "Профиль"
   },
   "track_info": {
     "menu": "О треке",

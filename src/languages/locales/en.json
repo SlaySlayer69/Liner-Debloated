@@ -587,6 +587,22 @@
     "back": "Back",
     "tracks": "tracks",
     "queue_saved": "Queue saved",
+    "room": {
+      "title": "{name}'s Room",
+      "copy_link": "Copy link",
+      "members": "Listeners",
+      "host": "Host",
+      "remove_member": "Remove from the room",
+      "give_control": "Give control",
+      "revoke_control": "Take back control",
+      "has_control": "In control",
+      "listening_one": "{count} listening",
+      "listening_other": "{count} listening",
+      "control_shared": "Listeners can control playback",
+      "control_host_only": "Only you control playback",
+      "invite": "Invite",
+      "end": "End"
+    },
     "instrumental": "♪ instrumental",
     "no_lyrics_found": "Looks like we don't have lyrics for this one yet.",
     "close_fullscreen": "Close fullscreen",
@@ -1025,6 +1041,10 @@
     "language": {
       "label": "Language",
       "description": "Select the interface language"
+    },
+    "popup_morph": {
+      "title": "Popups grow from their button",
+      "description": "Search, equalizer and speed open out of the button you pressed. Turn off for a simple fade."
     },
     "remember_window_bounds": {
       "title": "Remember window size and position",
@@ -1612,13 +1632,25 @@
         "description": "Hide the scrollbars, like the earlier version."
       },
       "upstream_title": "New from the original",
-      "announcements": {
-        "title": "Announcements",
-        "description": "Show news from the Liner team inside the app."
-      },
       "latest_release": {
         "title": "Latest release on artist pages",
         "description": "Show the artist's newest release next to their name."
+      },
+      "theme_picker": {
+        "title": "Plain theme switch",
+        "description": "Pick the theme with a simple switch instead of the window previews."
+      },
+      "selection": {
+        "title": "Normal text selection",
+        "description": "Selected text and the cursor in the usual colours instead of the accent colour."
+      },
+      "text": {
+        "title": "Earlier text rendering",
+        "description": "Draw text the way earlier versions did. Matters mostly on Windows."
+      },
+      "friend_sharing": {
+        "title": "Share with friends",
+        "description": "Share opens your friends list, and what friends send you pops up. Off: Share only copies the link."
       }
     }
   },
@@ -2216,6 +2248,17 @@
     "online": "Online",
     "by": "{artist}",
     "paused": "Paused"
+  },
+  "share": {
+    "empty_text": "Add friends to send them music",
+    "send": "Send",
+    "sent": "Sent",
+    "open": "Open",
+    "kind_track": "Track",
+    "kind_album": "Album",
+    "kind_playlist": "Playlist",
+    "kind_artist": "Artist",
+    "kind_profile": "Profile"
   },
   "track_info": {
     "menu": "Song info",

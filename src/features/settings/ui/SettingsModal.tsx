@@ -294,8 +294,23 @@ const SETTING_ITEMS: { tabId: TabId; titleKey: string; descKey?: string }[] = [
   },
   {
     tabId: "Appearance",
-    titleKey: "settings.design.announcements.title",
-    descKey: "settings.design.announcements.description",
+    titleKey: "settings.design.theme_picker.title",
+    descKey: "settings.design.theme_picker.description",
+  },
+  {
+    tabId: "Appearance",
+    titleKey: "settings.design.selection.title",
+    descKey: "settings.design.selection.description",
+  },
+  {
+    tabId: "Appearance",
+    titleKey: "settings.design.text.title",
+    descKey: "settings.design.text.description",
+  },
+  {
+    tabId: "Appearance",
+    titleKey: "settings.design.friend_sharing.title",
+    descKey: "settings.design.friend_sharing.description",
   },
   {
     tabId: "Appearance",

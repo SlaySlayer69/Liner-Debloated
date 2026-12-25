@@ -455,8 +455,10 @@ function LibraryPlaylistContent() {
   }, [savedCopy, decodedId, navigate, copyPlaylist]);
 
   const handleShare = useCallback(() => {
-    if (decodedId) sharePlaylist(decodedId, isPublic, viewData?.title);
-  }, [decodedId, isPublic, sharePlaylist, viewData?.title]);
+    if (decodedId) {
+      sharePlaylist(decodedId, isPublic, viewData?.title, viewData?.coverUrl);
+    }
+  }, [decodedId, isPublic, sharePlaylist, viewData?.title, viewData?.coverUrl]);
 
   const handleReorderCommit = useCallback(
     (fromIndex: number, toIndex: number, movingTrack: Track) => {

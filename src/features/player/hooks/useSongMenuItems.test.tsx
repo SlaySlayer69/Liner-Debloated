@@ -4,8 +4,9 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { createRoot, Root } from "react-dom/client";
 import { act } from "react";
 import { useSongMenuItems, SongMenuContext } from "./useSongMenuItems";
+import { playerEngine } from "../engine/playerEngine";
 import { useHiddenStore } from "../store/hiddenStore";
-import { showToast } from "@/shared/ui";
+import { useShareStore } from "@/features/share/store/shareStore";
 import type { DropdownMenuItem } from "@/shared/ui/DropdownMenu";
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
@@ -83,7 +84,7 @@ describe("useSongMenuItems", () => {
     return () => result;
   }
 
-  it("includes share item for a standard track and copies track link to clipboard", () => {
+  it("includes share item for a standard track and copies track link to clipboard", async () => {
     const getResult = renderHookHelper({
       id: "track-123",
       title: "Tarde o temprano",
@@ -103,8 +104,15 @@ describe("useSongMenuItems", () => {
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith(
       "https://liner.wtf/t/track-123",
     );
-    expect(showToast).toHaveBeenCalledWith("Link copied", "checkmark", {
-      description: "Tarde o temprano — Nsqk",
+    await act(async () => {});
+    expect(useShareStore.getState()).toMatchObject({
+      open: true,
+      item: {
+        kind: "track",
+        itemId: "track-123",
+        title: "Tarde o temprano",
+        subtitle: "Nsqk",
+      },
     });
   });
 
@@ -157,6 +165,45 @@ describe("useSongMenuItems", () => {
       "https://liner.wtf/al/album-789",
     );
   });
+
+  it.each([undefined, "playlist-1"])(
+    "keeps the artist ids on tracks it plays or queues (playlist %s)",
+    (playlistId) => {
+      const artist = {
+        artistId: "artist-1",
+        artistList: [
+          { id: "artist-1", name: "Nsqk" },
+          { id: "artist-2", name: "Roy" },
+        ],
+      };
+      const actions = {
+        "start-radio": vi
+          .spyOn(playerEngine, "startRadioStation")
+          .mockResolvedValue(undefined),
+        "play-next": vi
+          .spyOn(playerEngine, "playNext")
+          .mockReturnValue(undefined),
+        "add-to-queue": vi
+          .spyOn(playerEngine, "addToQueue")
+          .mockReturnValue(undefined),
+      };
+      const items = renderHookHelper({
+        id: "track-123",
+        title: "Tarde o temprano",
+        artists: "Nsqk, Roy",
+        ...artist,
+        coverUrl: "",
+        playlistId,
+      })();
+
+      for (const [id, action] of Object.entries(actions)) {
+        act(() => items.find((item) => item.id === id)?.onClick?.());
+        expect(action).toHaveBeenCalledExactlyOnceWith(
+          expect.objectContaining({ id: "track-123", ...artist }),
+        );
+      }
+    },
+  );
 
   it("adds a remove-from-queue entry only for queue rows", () => {
     const onRemoveFromQueue = vi.fn();
