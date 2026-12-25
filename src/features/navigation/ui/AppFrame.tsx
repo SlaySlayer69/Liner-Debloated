@@ -1309,8 +1309,8 @@ export default function AppFrame({ children }: AppFrameProps) {
                   exitTo={searchIslandFromButton}
                   className={
                     hasSearchQuery
-                      ? "max-h-[500px] h-[500px]"
-                      : "max-h-[480px] h-auto"
+                      ? "h-[min(500px,calc(100vh-132px))]"
+                      : "max-h-[min(480px,calc(100vh-132px))] h-auto"
                   }
                 >
                   <AnimatePresence mode="wait" initial={false}>
