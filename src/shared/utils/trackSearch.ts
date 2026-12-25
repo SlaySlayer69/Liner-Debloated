@@ -22,13 +22,20 @@ const APOSTROPHES = /[‘’ʼ`´]/g;
 const DASHES = /[‐-―−]/g;
 const MARKS = /\p{M}/gu;
 
+// a search folds every title on every keystroke, and titles share few characters
+const foldedChars = new Map<string, string>();
+
 function foldChar(ch: string): string {
-  return ch
+  const known = foldedChars.get(ch);
+  if (known !== undefined) return known;
+  const folded = ch
     .normalize("NFKD")
     .replace(MARKS, "")
     .replace(APOSTROPHES, "'")
     .replace(DASHES, "-")
     .toLowerCase();
+  foldedChars.set(ch, folded);
+  return folded;
 }
 
 export function normalizeForSearch(text: string): string {
