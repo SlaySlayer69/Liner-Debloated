@@ -740,7 +740,9 @@
       "word": "Wörter",
       "syllable": "Silben"
     },
-    "search_genius": "Auf Genius suchen"
+    "search_genius": "Auf Genius suchen",
+    "favorite_added": "Zu Lieblingstiteln hinzugefügt",
+    "favorite_removed": "Aus Lieblingstiteln entfernt"
   },
   "playlist": {
     "cover": {
