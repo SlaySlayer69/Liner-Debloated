@@ -38,12 +38,12 @@ const CYR_TO_LAT: Record<string, string> = {
   ґ: "g",
 };
 
+const CYRILLIC = new RegExp(`[${Object.keys(CYR_TO_LAT).join("")}]`, "g");
+
 export function toPhoneticLatin(value: string): string {
-  let result = value.toLowerCase().replace(/ё/gi, "e");
-  for (const [cyrillic, latin] of Object.entries(CYR_TO_LAT)) {
-    result = result.replaceAll(cyrillic, latin);
-  }
-  return result
+  return value
+    .toLowerCase()
+    .replace(CYRILLIC, (letter) => CYR_TO_LAT[letter]!)
     .replace(/kh/g, "h")
     .replace(/[yj]/g, "i")
     .replace(/[w]/g, "v")
