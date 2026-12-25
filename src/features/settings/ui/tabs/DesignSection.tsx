@@ -109,6 +109,9 @@ export function DesignSection({ searchQuery }: { searchQuery?: string }) {
         {toggle("friend_sharing", prefs.friendSharing, (on) =>
           setPref("friendSharing", on),
         )}
+        {toggle("queue_beside", prefs.queueBesidePage, (on) =>
+          setPref("queueBesidePage", on),
+        )}
       </SettingSection>
     </>
   );

@@ -1700,6 +1700,10 @@
       "friend_sharing": {
         "title": "Share with friends",
         "description": "Share opens your friends list, and what friends send you pops up. Off: Share only copies the link."
+      },
+      "queue_beside": {
+        "title": "Queue next to the page",
+        "description": "The page gets narrower while the queue is open, and clicking it keeps the queue open. Off: the queue covers the right side, and a click on the page closes it."
       }
     }
   },

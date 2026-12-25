@@ -24,6 +24,8 @@ interface DesignPrefs {
   showLatestRelease: boolean;
   /** share opens the friends list and friends' shares pop up; off: share only copies the link */
   friendSharing: boolean;
+  /** the page gets narrower next to the open queue; off: the queue covers its right side */
+  queueBesidePage: boolean;
 }
 
 interface DesignPrefsState extends DesignPrefs {
@@ -39,6 +41,7 @@ const DEFAULTS: DesignPrefs = {
   classicText: false,
   showLatestRelease: true,
   friendSharing: true,
+  queueBesidePage: true,
 };
 
 type SavedV0 = Partial<DesignPrefs> & { classicPopups?: boolean };
@@ -82,6 +85,7 @@ export const useDesignPrefsStore = create<DesignPrefsState>()(
         classicText: state.classicText,
         showLatestRelease: state.showLatestRelease,
         friendSharing: state.friendSharing,
+        queueBesidePage: state.queueBesidePage,
       }),
     },
   ),

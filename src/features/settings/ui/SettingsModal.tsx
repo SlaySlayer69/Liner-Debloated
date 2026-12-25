@@ -314,6 +314,11 @@ const SETTING_ITEMS: { tabId: TabId; titleKey: string; descKey?: string }[] = [
   },
   {
     tabId: "Appearance",
+    titleKey: "settings.design.queue_beside.title",
+    descKey: "settings.design.queue_beside.description",
+  },
+  {
+    tabId: "Appearance",
     titleKey: "settings.design.latest_release.title",
     descKey: "settings.design.latest_release.description",
   },

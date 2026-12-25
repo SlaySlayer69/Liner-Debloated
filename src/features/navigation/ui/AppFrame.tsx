@@ -14,7 +14,13 @@ import {
   collectionPreviewState,
 } from "@/features/collection/lib/collectionPreview";
 import { openRelease } from "@/features/collection/lib/openRelease";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+} from "framer-motion";
 import {
   Search3Line,
   CloseCircleFill,
@@ -74,6 +80,7 @@ import {
   useEffectiveCoverGlow,
   useMotionPrefsStore,
 } from "@/features/settings";
+import { useDesignPrefsStore } from "@/features/settings/store/designPrefsStore";
 import { UpdateModal, UpdateToastBridge } from "@/features/updater";
 import { YoutubeSignInNotice } from "@/features/youtube-auth";
 import { HumanCheckNotice } from "@/features/human-check";
@@ -85,6 +92,7 @@ interface AppFrameProps {
 const RIGHT_DRAWER_WIDTH = 440;
 const SIDEBAR_WIDTH = 56;
 const SHELL_EDGE_GAP = 6;
+const RIGHT_DRAWER_OFFSET = RIGHT_DRAWER_WIDTH + SHELL_EDGE_GAP;
 const RIGHT_DRAWER_TRANSITION = {
   duration: 0.28,
   ease: [0.22, 1, 0.36, 1],
@@ -368,6 +376,17 @@ export default function AppFrame({ children }: AppFrameProps) {
   }
   const isRightDrawerOpen =
     queuePopupOpen && !searchOpen && !isFullscreenPlayer;
+  const queueBesidePage = useDesignPrefsStore((s) => s.queueBesidePage);
+  // the page edge follows the queue's own position, so the two never drift apart
+  const rightDrawerX = useMotionValue(RIGHT_DRAWER_OFFSET);
+  const pageMarginRight = useTransform(
+    rightDrawerX,
+    (x) => RIGHT_DRAWER_OFFSET - x,
+  );
+  const pageClipPath = useTransform(
+    rightDrawerX,
+    (x) => `inset(0px ${RIGHT_DRAWER_OFFSET - x}px 0px 0px round 14px)`,
+  );
 
   const openFullscreenPlayer = useCallback(() => {
     setFullscreenPlayerOpen(true);
@@ -722,6 +741,9 @@ export default function AppFrame({ children }: AppFrameProps) {
         if (queueDrawerRef.current?.contains(target)) {
           return;
         }
+        if (queueBesidePage && mainScrollRef.current?.contains(target)) {
+          return;
+        }
         if (miniPlayerContainerRef.current?.contains(target)) {
           return;
         }
@@ -744,7 +766,13 @@ export default function AppFrame({ children }: AppFrameProps) {
     return () => {
       document.removeEventListener("mousedown", onGlobalPointerDown, true);
     };
-  }, [searchOpen, queuePopupOpen, handleQueuePopupToggle, closeSearch]);
+  }, [
+    searchOpen,
+    queuePopupOpen,
+    queueBesidePage,
+    handleQueuePopupToggle,
+    closeSearch,
+  ]);
 
   const handleSearchToggle = useCallback(() => {
     toggleSearch();
@@ -1019,16 +1047,17 @@ export default function AppFrame({ children }: AppFrameProps) {
           </AnimatePresence>
 
           <div className="flex-1 min-h-0 flex flex-col relative">
-            {/* the queue doesn't squeeze the page: the page keeps its width and is only
-              clipped on the right, the queue sits in the uncovered gap of the canvas */}
+            {/* the page ends where the queue starts; with the setting off it keeps its
+              width and is only clipped on the right */}
             <motion.main
-              initial={false}
-              animate={{
-                clipPath: isRightDrawerOpen
-                  ? `inset(0px ${RIGHT_DRAWER_WIDTH + SHELL_EDGE_GAP}px 0px 0px round 14px)`
-                  : "inset(0px 0px 0px 0px round 14px)",
-              }}
-              transition={RIGHT_DRAWER_TRANSITION}
+              style={
+                queueBesidePage
+                  ? {
+                      marginRight: pageMarginRight,
+                      clipPath: "inset(0px 0px 0px 0px round 14px)",
+                    }
+                  : { marginRight: 0, clipPath: pageClipPath }
+              }
               className={cn(
                 // the header only sits on the right now, so pages start at the top:
                 // with their own 8px the hero lines up with the sidebar logo (16px)
@@ -1059,24 +1088,22 @@ export default function AppFrame({ children }: AppFrameProps) {
               )}
             </motion.main>
 
-            {!isFullscreenPlayer && (
-              <AnimatePresence initial={false}>
-                {isRightDrawerOpen && (
-                  <motion.aside
-                    key="right-drawer"
-                    ref={queueDrawerRef}
-                    initial={{ x: RIGHT_DRAWER_WIDTH + SHELL_EDGE_GAP }}
-                    animate={{ x: 0 }}
-                    exit={{ x: RIGHT_DRAWER_WIDTH + SHELL_EDGE_GAP }}
-                    transition={RIGHT_DRAWER_TRANSITION}
-                    className="pointer-events-auto absolute top-0 bottom-0 right-0 z-[50]"
-                    style={{ width: RIGHT_DRAWER_WIDTH }}
-                  >
-                    <RightDrawer />
-                  </motion.aside>
-                )}
-              </AnimatePresence>
-            )}
+            <AnimatePresence initial={false}>
+              {isRightDrawerOpen && (
+                <motion.aside
+                  key="right-drawer"
+                  ref={queueDrawerRef}
+                  initial={{ x: RIGHT_DRAWER_OFFSET }}
+                  animate={{ x: 0 }}
+                  exit={{ x: RIGHT_DRAWER_OFFSET }}
+                  transition={RIGHT_DRAWER_TRANSITION}
+                  className="pointer-events-auto absolute top-0 bottom-0 right-0 z-[50]"
+                  style={{ width: RIGHT_DRAWER_WIDTH, x: rightDrawerX }}
+                >
+                  <RightDrawer />
+                </motion.aside>
+              )}
+            </AnimatePresence>
           </div>
 
           {shouldShowMiniPlayer && (
