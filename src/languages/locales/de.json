@@ -1712,6 +1712,10 @@
       "friend_sharing": {
         "title": "Mit Freunden teilen",
         "description": "Teilen öffnet deine Freundesliste, und was Freunde dir schicken, wird eingeblendet. Aus: Teilen kopiert nur den Link."
+      },
+      "queue_beside": {
+        "title": "Warteschlange neben der Seite",
+        "description": "Die Seite wird schmaler, solange die Warteschlange offen ist, und ein Klick darauf lässt sie offen. Aus: Die Warteschlange verdeckt die rechte Seite, und ein Klick auf die Seite schließt sie."
       }
     }
   },

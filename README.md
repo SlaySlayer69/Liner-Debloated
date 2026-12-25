@@ -13,7 +13,7 @@
 > [!NOTE]
 > Das hier ist ein privater Fork von [`tryliner/desktop`](https://github.com/tryliner/desktop) für den persönlichen, nicht-kommerziellen Gebrauch. Er nutzt die offiziellen Liner-Server und braucht ein Liner-Konto. Fertige Installer gibt es nur als **Release-Entwürfe**, die öffentlich nicht sichtbar sind (siehe [Lizenz](#lizenz)).
 
-Aktuelle Version: **2.2.13** (Windows), auf dem Stand des Originals vom 14. Dezember 2026
+Aktuelle Version: **2.2.14** (Windows), auf dem Stand des Originals vom 14. Dezember 2026
 
 ---
 
@@ -47,7 +47,7 @@ Aktuelle Version: **2.2.13** (Windows), auf dem Stand des Originals vom 14. Deze
 - Einfache Popups (Suche, Equalizer, Geschwindigkeit blenden nur ein)
 - Keine Scrollbalken
 - Einfache Theme-Auswahl, normale Textauswahl, frühere Schriftdarstellung
-- Neues aus dem Original einzeln abschaltbar: neueste Veröffentlichung auf Künstlerseiten, Mit Freunden teilen
+- Neues aus dem Original einzeln abschaltbar: neueste Veröffentlichung auf Künstlerseiten, Mit Freunden teilen, Warteschlange neben der Seite
 
 **Updates**
 
@@ -82,7 +82,7 @@ Aktuelle Version: **2.2.13** (Windows), auf dem Stand des Originals vom 14. Deze
 | Wo                                     | Was                                                                                                                                                                                                                                        |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Darstellung → **Design**               | „Neu“ / „Klassisch“ auf einmal, oder einzeln: klassisches Layout, Fortschritt über den ganzen Player, Weiß statt Akzentfarbe, einfache Popups, keine Scrollbalken, einfache Theme-Auswahl, normale Textauswahl, frühere Schriftdarstellung |
-| Darstellung → **Neu aus dem Original** | Neueste Veröffentlichung auf Künstlerseiten, Mit Freunden teilen                                                                                                                                                                           |
+| Darstellung → **Neu aus dem Original** | Neueste Veröffentlichung auf Künstlerseiten, Mit Freunden teilen, Warteschlange neben der Seite                                                                                                                                            |
 | Darstellung                            | Sprache, Theme, Akzentfarbe (ausgeblendet bei „Weiß statt Akzentfarbe“), Seitenleiste                                                                                                                                                      |
 | **Spotify**                            | Konto verbinden, was synchronisiert wird, Playlist-Auswahl, öffentliche Links, Intervall, „Jetzt synchronisieren“, „Doppelte Playlists aufräumen“                                                                                          |
 | **Über**                               | Version, Nach Updates suchen, GitHub-Token, Links zu diesem Repo und zum Original                                                                                                                                                          |
