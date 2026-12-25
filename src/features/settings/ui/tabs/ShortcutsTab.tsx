@@ -861,7 +861,7 @@ export function ShortcutsTab({
           ref={scopeTabsSize.attach}
           className="inline-flex h-[34px] items-center rounded-item bg-fill p-[3px] select-none shrink-0"
           role="tablist"
-          aria-label="Shortcut filter scopes"
+          aria-label={t("settings.shortcuts.filter_scopes")}
         >
           {tabs.map((tab) => {
             const isActive = !isSearching && tab.value === activeScope;
@@ -937,7 +937,7 @@ export function ShortcutsTab({
               <button
                 type="button"
                 onClick={() => setLocalSearchQuery("")}
-                aria-label="Clear search"
+                aria-label={t("track_search.clear")}
                 className="text-text-tertiary hover:text-text-primary transition-colors border-0 bg-transparent p-0 cursor-pointer flex items-center justify-center shrink-0"
               >
                 <CloseLine size={14} />

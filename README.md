@@ -13,7 +13,7 @@
 > [!NOTE]
 > Das hier ist ein privater Fork von [`tryliner/desktop`](https://github.com/tryliner/desktop) für den persönlichen, nicht-kommerziellen Gebrauch. Er nutzt die offiziellen Liner-Server und braucht ein Liner-Konto. Fertige Installer gibt es nur als **Release-Entwürfe**, die öffentlich nicht sichtbar sind (siehe [Lizenz](#lizenz)).
 
-Aktuelle Version: **2.2.7** (Windows), auf dem Stand des Originals vom 14. Dezember 2026
+Aktuelle Version: **2.2.8** (Windows), auf dem Stand des Originals vom 14. Dezember 2026
 
 ---
 

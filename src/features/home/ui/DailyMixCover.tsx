@@ -140,7 +140,7 @@ function DailyMixCover({
   onLoad,
 }: DailyMixCoverProps) {
   const { color1, logoColor } = useCoverFluidColors(coverUrl);
-  const { locale } = useTranslation();
+  const { locale, t } = useTranslation();
   const isRu = locale === "ru";
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -173,7 +173,7 @@ function DailyMixCover({
       {coverUrl && (
         <CoverImage
           src={coverUrl}
-          alt="Mix Cover"
+          alt={t("home.mix_cover")}
           fill
           sizes="175px"
           className={`object-cover transition-all duration-300 group-hover:brightness-[1.15] ${

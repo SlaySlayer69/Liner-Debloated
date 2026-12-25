@@ -38,7 +38,7 @@ export function FullscreenTrackInfo({ onClose }: FullscreenTrackInfoProps) {
         <p className="font-montserrat m-0 flex min-w-0 items-center gap-[6px] text-label font-[500] text-white/70 leading-snug">
           {track?.explicit && (
             <span
-              aria-label="Explicit"
+              aria-label={t("track_info.explicit")}
               className="inline-flex h-[18px] w-[18px] shrink-0 -translate-y-px items-center justify-center rounded-[5px] bg-white/70 text-black/80"
             >
               <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden>

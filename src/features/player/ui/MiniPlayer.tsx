@@ -283,7 +283,7 @@ function HorizontalVolumeControl({
     >
       <button
         type="button"
-        aria-label="Volume"
+        aria-label={t("player.volume")}
         title={`${t("player.volume") || "Volume"}: ${percent}%`}
         className={`${iconButtonClass} !w-[28px]`}
         onPointerDown={(e) => e.stopPropagation()}
@@ -693,7 +693,7 @@ function MiniPlayer({
             <div
               role="button"
               tabIndex={0}
-              aria-label="Open player"
+              aria-label={t("player.open_player")}
               className="relative h-[50px] w-[50px] shrink-0 overflow-hidden rounded-[8px] cursor-pointer pointer-events-auto prevent-seek"
               onClick={onFullscreenOpen}
               onPointerDown={(e) => e.stopPropagation()}
@@ -722,7 +722,7 @@ function MiniPlayer({
                     <span
                       role="button"
                       tabIndex={0}
-                      aria-label="Open player"
+                      aria-label={t("player.open_player")}
                       className="block min-w-0 cursor-pointer pointer-events-auto prevent-seek"
                       onClick={onFullscreenOpen}
                       onPointerDown={(e) => e.stopPropagation()}
@@ -767,7 +767,7 @@ function MiniPlayer({
             {!isLocal && (
               <button
                 type="button"
-                aria-label={isLiked ? "Unlike" : "Like"}
+                aria-label={isLiked ? t("common.unlike") : t("common.like")}
                 className={`${iconButtonClass} shrink-0 transition-colors duration-150 pointer-events-auto prevent-seek ${
                   isLiked
                     ? "text-accent-brand-text"
@@ -789,7 +789,7 @@ function MiniPlayer({
             >
               <button
                 type="button"
-                aria-label="Shuffle"
+                aria-label={t("common.shuffle")}
                 title={
                   player.shuffle
                     ? t("player.shuffle_on")
@@ -808,7 +808,7 @@ function MiniPlayer({
               </button>
               <button
                 type="button"
-                aria-label="Previous track"
+                aria-label={t("settings.shortcuts.prev_track")}
                 className={`${iconButtonClass} !h-[32px] !w-[32px] text-text-secondary hover:text-text-primary`}
                 onPointerDown={(e) => e.stopPropagation()}
                 onClick={() => {
@@ -820,7 +820,7 @@ function MiniPlayer({
               </button>
               <button
                 type="button"
-                aria-label={isPlaying ? "Pause" : "Play"}
+                aria-label={isPlaying ? t("player.pause") : t("player.play")}
                 className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-full bg-btn-primary-bg text-btn-primary-text transition-all duration-150 ease-out hover:scale-105 active:scale-[0.96] border-none cursor-pointer shadow-sm"
                 onPointerDown={(e) => e.stopPropagation()}
                 onClick={() => {
@@ -848,14 +848,14 @@ function MiniPlayer({
                   {isLoading && (
                     <span
                       className="absolute h-[16px] w-[16px] animate-spin rounded-full border-[2px] border-current border-t-transparent"
-                      aria-label="Loading playback"
+                      aria-label={t("player.loading_playback")}
                     />
                   )}
                 </span>
               </button>
               <button
                 type="button"
-                aria-label="Next track"
+                aria-label={t("settings.shortcuts.next_track")}
                 className={`${iconButtonClass} !h-[32px] !w-[32px] text-text-secondary hover:text-text-primary`}
                 onPointerDown={(e) => e.stopPropagation()}
                 onClick={() => {
@@ -950,7 +950,7 @@ function MiniPlayer({
               <button
                 ref={speedToggleRef}
                 type="button"
-                aria-label="Speed and Pitch"
+                aria-label={t("player.speed_pitch")}
                 title={`${t("player.speed_pitch")}: x${(player.playbackRate ?? 1).toFixed(2)}`}
                 className={`${iconButtonClass} ${
                   speedOpen ||

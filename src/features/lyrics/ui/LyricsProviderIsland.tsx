@@ -187,7 +187,7 @@ export function LyricsProviderIsland() {
               <button
                 type="button"
                 onClick={() => adjustOffset(unit === "ms" ? -50 : -100)}
-                aria-label="Decrease offset"
+                aria-label={t("player.decrease_offset")}
                 className="w-[26px] h-[26px] rounded-control flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 active:scale-95 transition-all border-none bg-transparent cursor-pointer shrink-0"
               >
                 <MinimizeLine size={12} />
@@ -228,7 +228,7 @@ export function LyricsProviderIsland() {
               <button
                 type="button"
                 onClick={() => adjustOffset(unit === "ms" ? 50 : 100)}
-                aria-label="Increase offset"
+                aria-label={t("player.increase_offset")}
                 className="w-[26px] h-[26px] rounded-control flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 active:scale-95 transition-all border-none bg-transparent cursor-pointer shrink-0"
               >
                 <AddLine size={12} />

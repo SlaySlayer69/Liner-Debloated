@@ -127,18 +127,6 @@ const KIND_OF_LEVEL: Record<LyricsSyncLevel, SyncKind> = {
   syllable_level: "syllable",
 };
 
-const SYNC_LABELS: Record<string, Record<SyncKind, string>> = {
-  en: { plain: "Plain", line: "Line", word: "Word", syllable: "Syllable" },
-  ru: { plain: "Текст", line: "Строки", word: "Слова", syllable: "Слоги" },
-  uk: { plain: "Текст", line: "Рядки", word: "Слова", syllable: "Склади" },
-};
-
-const GENIUS_LABELS: Record<string, string> = {
-  en: "Search on Genius",
-  ru: "Найти на Genius",
-  uk: "Знайти на Genius",
-};
-
 function buildGeniusDuckUrl(artist?: string, title?: string): string {
   const query = `!ducky site:genius.com ${[artist, title]
     .map((part) => part?.trim())
@@ -152,6 +140,7 @@ function NotchDivider() {
 }
 
 function ProviderSwitcher({ showSync }: { showSync: boolean }) {
+  const { t } = useTranslation();
   const sync = useSyncLevel();
   const availableProviders = useLyricsStore((s) => s.availableProviders);
   const activeProvider = useLyricsStore((s) => s.activeProvider);
@@ -208,7 +197,7 @@ function ProviderSwitcher({ showSync }: { showSync: boolean }) {
         <button
           type="button"
           onClick={(e) => step(e, -1)}
-          aria-label="Previous provider"
+          aria-label={t("player.previous_provider")}
           className={ICON_BUTTON}
         >
           <LeftLine size={14} />
@@ -259,7 +248,7 @@ function ProviderSwitcher({ showSync }: { showSync: boolean }) {
         <button
           type="button"
           onClick={(e) => step(e, 1)}
-          aria-label="Next provider"
+          aria-label={t("player.next_provider")}
           className={ICON_BUTTON}
         >
           <RightLine size={14} />
@@ -314,7 +303,7 @@ function ProviderSwitcher({ showSync }: { showSync: boolean }) {
 }
 
 function useSyncLevel(): { kind: SyncKind; label: string } {
-  const { locale } = useTranslation();
+  const { t } = useTranslation();
   const availableProviders = useLyricsStore((s) => s.availableProviders);
   const activeProvider = useLyricsStore((s) => s.activeProvider);
   const rawFormat = useLyricsStore((s) => s.rawFormat);
@@ -328,14 +317,14 @@ function useSyncLevel(): { kind: SyncKind; label: string } {
   const kind = current
     ? KIND_OF_LEVEL[current.syncLevel]
     : syncKindOf(braccatoLyrics, rawFormat);
-  return { kind, label: (SYNC_LABELS[locale] ?? SYNC_LABELS.en)[kind] };
+  return { kind, label: t(`player.lyrics_sync.${kind}`) };
 }
 
 function GeniusButton() {
-  const { locale } = useTranslation();
+  const { t } = useTranslation();
   const currentTrack = usePlayerStore((s) => s.currentTrack);
   if (!currentTrack?.title && !currentTrack?.artists) return null;
-  const label = GENIUS_LABELS[locale] ?? GENIUS_LABELS.en;
+  const label = t("player.search_genius");
 
   // wrapped so the notch's corner rounding finds it when it is the first or last group
   return (

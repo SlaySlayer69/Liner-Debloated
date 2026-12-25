@@ -12,6 +12,7 @@ import {
   TEXT_SWAP,
   TRACK_SWAP_EASE,
 } from "@/features/player/ui/CrossfadeCover";
+import { useTranslation } from "@/languages";
 import { ScrollableText } from "@/shared/ui/ScrollableText";
 import { useDisableButtonFocus } from "@/features/navigation/hooks/useDisableButtonFocus";
 import type { OverlayAction, OverlayStatePayload } from "../contracts";
@@ -59,6 +60,7 @@ const SCRUB_SETTLE_MS = 220;
 const USES_POINTER_DRAG = window.linerElectron?.platform === "win32";
 
 export function OverlayPlayer() {
+  const { t } = useTranslation();
   useDisableButtonFocus();
 
   const [state, setState] = useState<OverlayStatePayload>({
@@ -567,7 +569,9 @@ export function OverlayPlayer() {
                     ? { color: state.accent }
                     : undefined
                 }
-                aria-label={state.isLiked ? "Unlike" : "Like"}
+                aria-label={
+                  state.isLiked ? t("common.unlike") : t("common.like")
+                }
               >
                 {state.isLiked ? (
                   <HeartFill size={CONTROL_ICON} />
@@ -589,7 +593,7 @@ export function OverlayPlayer() {
                 sendAction({ type: "prev" });
               }}
               className={`${CONTROL_CLASS} text-white/70 hover:text-white`}
-              aria-label="Previous"
+              aria-label={t("player.previous")}
             >
               <SkipPrevious size={CONTROL_ICON} weight="Bold" />
             </button>
@@ -606,7 +610,7 @@ export function OverlayPlayer() {
                 sendAction({ type: "togglePlay" });
               }}
               className={`${CONTROL_CLASS} text-white`}
-              aria-label={isPlaying ? "Pause" : "Play"}
+              aria-label={isPlaying ? t("player.pause") : t("player.play")}
             >
               <span
                 className={`flex items-center justify-center transition-transform ${
@@ -632,7 +636,7 @@ export function OverlayPlayer() {
                 sendAction({ type: "next" });
               }}
               className={`${CONTROL_CLASS} text-white/70 hover:text-white`}
-              aria-label="Next"
+              aria-label={t("player.next")}
             >
               <SkipNext size={CONTROL_ICON} weight="Bold" />
             </button>

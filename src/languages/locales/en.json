@@ -26,7 +26,8 @@
     "show_less": "Show less",
     "about_artist": "About",
     "aka": "Also known as",
-    "genius_profile": "Genius Profile"
+    "genius_profile": "Genius Profile",
+    "verified": "Verified"
   },
   "collection": {
     "unknown_album": "Unknown Album",
@@ -314,7 +315,8 @@
       "balanced_hint": "Your pace",
       "fresh": "Fresh",
       "fresh_hint": "~70% new"
-    }
+    },
+    "mix_cover": "Mix cover"
   },
   "library": {
     "title": "Library",
@@ -723,7 +725,22 @@
     "eq_preset_smooth": "Smooth",
     "eq_preset_smooth_hint": "Softens harsh highs for long listening",
     "eq_preset_rnb": "R&B",
-    "eq_preset_rnb_hint": "Silky vocals over a round, warm low end"
+    "eq_preset_rnb_hint": "Silky vocals over a round, warm low end",
+    "play": "Play",
+    "pause": "Pause",
+    "loading_playback": "Loading playback",
+    "seek": "Seek",
+    "previous_provider": "Previous provider",
+    "next_provider": "Next provider",
+    "decrease_offset": "Decrease offset",
+    "increase_offset": "Increase offset",
+    "lyrics_sync": {
+      "plain": "Plain",
+      "line": "Line",
+      "word": "Word",
+      "syllable": "Syllable"
+    },
+    "search_genius": "Search on Genius"
   },
   "playlist": {
     "cover": {
@@ -898,7 +915,8 @@
         "title": "Volume step",
         "description": "How much one press of a volume key changes the volume."
       },
-      "all_reset": "All shortcuts have been reset"
+      "all_reset": "All shortcuts have been reset",
+      "filter_scopes": "Shortcut filter scopes"
     },
     "overlay": {
       "description": "Desktop overlay behavior, global shortcut and position settings.",
