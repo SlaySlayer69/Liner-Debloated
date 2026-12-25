@@ -102,4 +102,16 @@ describe("registered locales", () => {
       expect(Object.keys(translations[locale]).length).toBeGreaterThan(0);
     }
   });
+
+  it("has every English string in German, with the same placeholders", () => {
+    const flatten = (node: unknown, key = ""): [string, string][] =>
+      typeof node === "string"
+        ? [[key, (node.match(/\{\w+\}/g) ?? []).sort().join()]]
+        : Object.entries(node as object).flatMap(([name, child]) =>
+            flatten(child, key ? `${key}.${name}` : name),
+          );
+    expect(Object.fromEntries(flatten(translations.de))).toMatchObject(
+      Object.fromEntries(flatten(translations.en)),
+    );
+  });
 });
