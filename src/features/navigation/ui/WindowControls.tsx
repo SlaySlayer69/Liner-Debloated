@@ -109,7 +109,7 @@ export default function WindowControls({
           isMinimizeDisabled &&
             "!opacity-25 cursor-not-allowed pointer-events-none",
         )}
-        aria-label="Minimize"
+        aria-label={t("common.minimize")}
       >
         <MinimizeIcon />
       </button>
@@ -135,7 +135,7 @@ export default function WindowControls({
         onClick={handleClose}
         data-no-tooltip="true"
         className={cn(buttonClass, "hover:!bg-[#E81123] hover:!text-white")}
-        aria-label="Close"
+        aria-label={t("common.close")}
       >
         <CloseIcon />
       </button>

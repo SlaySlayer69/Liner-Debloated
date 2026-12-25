@@ -538,7 +538,11 @@ export default function ImportReviewModal() {
                               <div
                                 className="relative h-[38px] w-[38px] rounded-control bg-fill overflow-hidden shrink-0 flex items-center justify-center group/cover cursor-pointer select-none"
                                 onClick={() => handleTogglePlay(proposed)}
-                                title={isThisPlaying ? "Pause" : "Play"}
+                                title={
+                                  isThisPlaying
+                                    ? t("player.pause")
+                                    : t("player.play")
+                                }
                               >
                                 {proposed.cover ? (
                                   <CoverImage

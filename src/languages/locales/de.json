@@ -26,7 +26,8 @@
     "show_less": "Weniger anzeigen",
     "about_artist": "Info",
     "aka": "Auch bekannt als",
-    "genius_profile": "Genius-Profil"
+    "genius_profile": "Genius-Profil",
+    "verified": "Verifiziert"
   },
   "collection": {
     "unknown_album": "Unbekanntes Album",
@@ -314,7 +315,8 @@
       "balanced_hint": "Dein Tempo",
       "fresh": "Neu",
       "fresh_hint": "~70 % neu"
-    }
+    },
+    "mix_cover": "Mix-Cover"
   },
   "library": {
     "title": "Mediathek",
@@ -723,7 +725,22 @@
     "eq_preset_smooth": "Sanft",
     "eq_preset_smooth_hint": "Mildert scharfe Höhen für langes Hören",
     "eq_preset_rnb": "R&B",
-    "eq_preset_rnb_hint": "Seidige Stimmen über runden, warmen Tiefen"
+    "eq_preset_rnb_hint": "Seidige Stimmen über runden, warmen Tiefen",
+    "play": "Abspielen",
+    "pause": "Pause",
+    "loading_playback": "Wiedergabe wird geladen",
+    "seek": "Position im Titel",
+    "previous_provider": "Vorheriger Anbieter",
+    "next_provider": "Nächster Anbieter",
+    "decrease_offset": "Versatz verringern",
+    "increase_offset": "Versatz erhöhen",
+    "lyrics_sync": {
+      "plain": "Ohne Zeitmarken",
+      "line": "Zeilen",
+      "word": "Wörter",
+      "syllable": "Silben"
+    },
+    "search_genius": "Auf Genius suchen"
   },
   "playlist": {
     "cover": {
@@ -898,7 +915,8 @@
         "title": "Lautstärkeschritt",
         "description": "Wie stark ein Druck auf eine Lautstärketaste die Lautstärke ändert."
       },
-      "all_reset": "Alle Tastenkombinationen wurden zurückgesetzt"
+      "all_reset": "Alle Tastenkombinationen wurden zurückgesetzt",
+      "filter_scopes": "Bereiche der Tastenkombinationen"
     },
     "overlay": {
       "description": "Verhalten des Overlays, globale Tastenkombination und Position.",

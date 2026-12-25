@@ -1,4 +1,6 @@
-﻿export interface ExplicitBadgeProps {
+﻿import { useTranslation } from "@/languages";
+
+export interface ExplicitBadgeProps {
   size?: "sm" | "md";
   className?: string;
 }
@@ -7,13 +9,14 @@ export function ExplicitBadge({
   size = "sm",
   className = "",
 }: ExplicitBadgeProps) {
+  const { t } = useTranslation();
   const dim = size === "md" ? "h-[15px] w-[15px]" : "h-[13px] w-[13px]";
   const glyph = size === "md" ? 9 : 8;
 
   // the E is a path, not text, so font metrics can't push it off-centre
   return (
     <span
-      aria-label="Explicit"
+      aria-label={t("track_info.explicit")}
       className={`inline-flex shrink-0 ${dim} items-center justify-center rounded-[3px] bg-fill-strong text-text-secondary ${className}`}
     >
       <svg width={glyph} height={glyph} viewBox="0 0 10 10" aria-hidden>

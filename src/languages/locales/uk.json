@@ -717,7 +717,14 @@
     "eq_preset_smooth": "М'якість",
     "eq_preset_smooth_hint": "Прибирає різкість, вуха не втомлюються",
     "eq_preset_rnb": "R&B",
-    "eq_preset_rnb_hint": "Шовковистий вокал на теплому округлому басі"
+    "eq_preset_rnb_hint": "Шовковистий вокал на теплому округлому басі",
+    "lyrics_sync": {
+      "plain": "Текст",
+      "line": "Рядки",
+      "word": "Слова",
+      "syllable": "Склади"
+    },
+    "search_genius": "Знайти на Genius"
   },
   "playlist": {
     "cover": {
