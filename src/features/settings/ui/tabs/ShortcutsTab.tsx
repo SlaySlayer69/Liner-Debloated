@@ -167,17 +167,13 @@ export function ShortcutsTab({
     const { global, mainApp, miniplayer } = useShortcutsStore.getState();
     const previous = { global, mainApp, miniplayer };
     resetAll();
-    toast(
-      isRu ? "Все горячие клавиши сброшены" : "All shortcuts have been reset",
-      "info",
-      {
-        action: {
-          label: t("common.undo") || "Undo",
-          onClick: () => restoreAll(previous),
-        },
+    toast(t("settings.shortcuts.all_reset"), "info", {
+      action: {
+        label: t("common.undo") || "Undo",
+        onClick: () => restoreAll(previous),
       },
-    );
-  }, [resetAll, restoreAll, toast, isRu, t]);
+    });
+  }, [resetAll, restoreAll, toast, t]);
 
   // Labels for Global Actions
   const globalLabels: Record<

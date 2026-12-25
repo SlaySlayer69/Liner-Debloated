@@ -290,6 +290,30 @@
       "plays_count_other": "{count} plays",
       "empty": "No listening data for this period yet.",
       "genres_empty": "No genre data available yet."
+    },
+    "wave": {
+      "play": "Play",
+      "pause": "Pause",
+      "hint_new": "New!",
+      "hint": "Click to configure",
+      "hint_hide": "Hide",
+      "no_taste": "Listen to a few more tracks to unlock My Wave",
+      "unavailable": "My Wave is unavailable right now",
+      "configure": "Configure My Wave",
+      "configure_desc": "Choose a corner of your taste and how fresh the mix feels",
+      "configure_your": "Configure your wave",
+      "style": "Style",
+      "auto": "Auto",
+      "styles_no_taste": "Listen to a few more tracks and your styles will appear here.",
+      "styles_failed": "Couldn't load styles right now — Auto still works.",
+      "styles_single": "Your listening sits in one style for now.",
+      "discovery": "Discovery",
+      "familiar": "Familiar",
+      "familiar_hint": "~10% new",
+      "balanced": "Balanced",
+      "balanced_hint": "Your pace",
+      "fresh": "Fresh",
+      "fresh_hint": "~70% new"
     }
   },
   "library": {
@@ -571,7 +595,8 @@
       "send": "Send report",
       "sent": "Thanks, moderators will check these lyrics",
       "error": "Couldn't send the report. Try again.",
-      "limit": "Too many reports for now. Try again later."
+      "limit": "Too many reports for now. Try again later.",
+      "menu": "Report lyrics"
     },
     "lyrics_upgraded": "Lyrics upgraded!",
     "playing_from": "Playing from",
@@ -872,7 +897,8 @@
       "volume_step": {
         "title": "Volume step",
         "description": "How much one press of a volume key changes the volume."
-      }
+      },
+      "all_reset": "All shortcuts have been reset"
     },
     "overlay": {
       "description": "Desktop overlay behavior, global shortcut and position settings.",
@@ -1224,7 +1250,10 @@
     },
     "accent": {
       "title": "Accent color",
-      "description": "Buttons, sliders and highlights."
+      "description": "Buttons, sliders and highlights.",
+      "default": "Default",
+      "custom": "Custom color",
+      "hue": "Hue"
     },
     "branding": {
       "title": "Branding",

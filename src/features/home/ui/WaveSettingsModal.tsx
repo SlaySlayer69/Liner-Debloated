@@ -91,9 +91,7 @@ function WaveSettingsModal({
   starting = false,
   onApply,
 }: WaveSettingsModalProps) {
-  const { locale, t } = useTranslation();
-  const isRu = locale === "ru";
-  const isUk = locale === "uk";
+  const { t } = useTranslation();
   const stylesStageRef = useGlideHeight<HTMLDivElement>();
 
   const [draftStyleId, setDraftStyleId] = useState<string | null>(styleId);
@@ -117,23 +115,11 @@ function WaveSettingsModal({
     value: WaveDiscoveryMode;
     label: string;
     caption: string;
-  }[] = isRu
-    ? [
-        { value: "familiar", label: "Знакомое", caption: "~10% нового" },
-        { value: "balanced", label: "Баланс", caption: "Ваш ритм" },
-        { value: "fresh", label: "Свежее", caption: "~70% нового" },
-      ]
-    : isUk
-      ? [
-          { value: "familiar", label: "Знайоме", caption: "~10% нового" },
-          { value: "balanced", label: "Баланс", caption: "Ваш темп" },
-          { value: "fresh", label: "Свіже", caption: "~70% нового" },
-        ]
-      : [
-          { value: "familiar", label: "Familiar", caption: "~10% new" },
-          { value: "balanced", label: "Balanced", caption: "Your pace" },
-          { value: "fresh", label: "Fresh", caption: "~70% new" },
-        ];
+  }[] = (["familiar", "balanced", "fresh"] as const).map((value) => ({
+    value,
+    label: t(`home.wave.${value}`),
+    caption: t(`home.wave.${value}_hint`),
+  }));
 
   return (
     <Dialog
@@ -155,25 +141,13 @@ function WaveSettingsModal({
       <div className="flex flex-col gap-[18px] px-[20px] pb-[20px]">
         <DialogHeader
           className="pr-[28px]"
-          title={
-            isRu
-              ? "Настроить волну"
-              : isUk
-                ? "Налаштувати хвилю"
-                : "Configure My Wave"
-          }
-          description={
-            isRu
-              ? "Выберите стиль из вашего вкуса и долю новых треков"
-              : isUk
-                ? "Оберіть стиль із вашого смаку та частку нових треків"
-                : "Choose a corner of your taste and how fresh the mix feels"
-          }
+          title={t("home.wave.configure")}
+          description={t("home.wave.configure_desc")}
         />
 
         <div className="flex flex-col gap-[10px]">
           <span className="text-label font-[500] text-text-primary">
-            {isRu ? "Стиль" : isUk ? "Стиль" : "Style"}
+            {t("home.wave.style")}
           </span>
 
           <div ref={stylesStageRef} className="relative overflow-hidden">
@@ -191,7 +165,7 @@ function WaveSettingsModal({
                   <StyleChip
                     selected={draftStyleId === null}
                     onSelect={() => setDraftStyleId(null)}
-                    title={isRu || isUk ? "Авто" : "Auto"}
+                    title={t("home.wave.auto")}
                   />
                   {[92, 74, 84, 78, 98].map((w, idx) => (
                     <span
@@ -215,7 +189,7 @@ function WaveSettingsModal({
                     <StyleChip
                       selected={draftStyleId === null}
                       onSelect={() => setDraftStyleId(null)}
-                      title={isRu || isUk ? "Авто" : "Auto"}
+                      title={t("home.wave.auto")}
                     />
                     {styles.map((item) => {
                       const pct = Math.max(1, Math.round(item.share * 100));
@@ -233,27 +207,15 @@ function WaveSettingsModal({
                   </div>
                   {stylesStatus === "no_taste" ? (
                     <p className="m-0 text-caption text-text-tertiary">
-                      {isRu
-                        ? "Послушайте ещё немного треков — стили появятся автоматически."
-                        : isUk
-                          ? "Послухайте ще трохи треків — стилі з'являться автоматично."
-                          : "Listen to a few more tracks and your styles will appear here."}
+                      {t("home.wave.styles_no_taste")}
                     </p>
                   ) : stylesStatus === "failed" ? (
                     <p className="m-0 text-caption text-text-tertiary">
-                      {isRu
-                        ? "Не удалось загрузить стили — Авто всё равно работает."
-                        : isUk
-                          ? "Не вдалося завантажити стилі — Авто все одно працює."
-                          : "Couldn't load styles right now — Auto still works."}
+                      {t("home.wave.styles_failed")}
                     </p>
                   ) : stylesStatus === "ready" && styles.length === 0 ? (
                     <p className="m-0 text-caption text-text-tertiary">
-                      {isRu
-                        ? "Пока ваш вкус складывается в один стиль."
-                        : isUk
-                          ? "Поки ваш смак складається в один стиль."
-                          : "Your listening sits in one style for now."}
+                      {t("home.wave.styles_single")}
                     </p>
                   ) : null}
                 </motion.div>
@@ -264,7 +226,7 @@ function WaveSettingsModal({
 
         <div className="flex flex-col gap-[10px]">
           <span className="text-label font-[500] text-text-primary">
-            {isRu ? "Новизна" : isUk ? "Новизна" : "Discovery"}
+            {t("home.wave.discovery")}
           </span>
 
           <div
@@ -310,8 +272,7 @@ function WaveSettingsModal({
 
         <DialogActions className="flex-nowrap pt-[2px]">
           <DialogButton onClick={onClose} disabled={starting}>
-            {t("common.cancel") ||
-              (isRu ? "Отмена" : isUk ? "Скасувати" : "Cancel")}
+            {t("common.cancel")}
           </DialogButton>
           <DialogButton
             variant="primary"
@@ -324,7 +285,7 @@ function WaveSettingsModal({
             <IconSwap loading={starting}>
               <PlayFill size={16} />
             </IconSwap>
-            <span>{isRu ? "Слушать" : isUk ? "Слухати" : "Play"}</span>
+            <span>{t("home.wave.play")}</span>
           </DialogButton>
         </DialogActions>
       </div>

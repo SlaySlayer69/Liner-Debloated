@@ -95,7 +95,7 @@ const TITLE_LINES: Record<string, [string, string]> = {
 };
 
 function MyWaveHero() {
-  const { locale } = useTranslation();
+  const { locale, t } = useTranslation();
   const userId = useAuthStore((state) => state.user?.id ?? null);
   const playbackContext = usePlayerStore((state) => state.playbackContext);
   const playerStatus = usePlayerStore((state) => state.status);
@@ -119,8 +119,6 @@ function MyWaveHero() {
   const wavePlaying =
     isWaveActive && (playerStatus === "playing" || playerStatus === "loading");
 
-  const isRu = locale === "ru";
-  const isUk = locale === "uk";
   const [line1, line2] = TITLE_LINES[locale] ?? ["My", "Wave"];
 
   useEffect(() => {
@@ -165,25 +163,13 @@ function MyWaveHero() {
       if (result.ok) return true;
 
       if (result.code === "WAVE_NO_TASTE") {
-        showToast(
-          isRu
-            ? "Послушайте ещё несколько треков, чтобы запустить Мою волну"
-            : isUk
-              ? "Послухайте ще кілька треків, щоб запустити Мою хвилю"
-              : "Listen to a few more tracks to unlock My Wave",
-        );
+        showToast(t("home.wave.no_taste"));
       } else {
-        showToast(
-          isRu
-            ? "Моя волна сейчас недоступна"
-            : isUk
-              ? "Моя хвиля зараз недоступна"
-              : "My Wave is unavailable right now",
-        );
+        showToast(t("home.wave.unavailable"));
       }
       return false;
     },
-    [starting, isRu, isUk],
+    [starting, t],
   );
 
   const handlePlayClick = () => {
@@ -227,23 +213,11 @@ function MyWaveHero() {
   // plays once instead of flip-flopping
   const showPause = wavePlaying || starting;
 
-  const playLabel = showPause
-    ? isRu || isUk
-      ? "Пауза"
-      : "Pause"
-    : isRu
-      ? "Слушать"
-      : isUk
-        ? "Слухати"
-        : "Play";
+  const playLabel = showPause ? t("home.wave.pause") : t("home.wave.play");
 
-  const hintBadge = isRu ? "Новое!" : isUk ? "Нове!" : "New!";
-  const hintText = isRu
-    ? "Нажми, чтобы настроить"
-    : isUk
-      ? "Натисни, щоб налаштувати"
-      : "Click to configure";
-  const hideLabel = isRu ? "Скрыть" : isUk ? "Сховати" : "Hide";
+  const hintBadge = t("home.wave.hint_new");
+  const hintText = t("home.wave.hint");
+  const hideLabel = t("home.wave.hint_hide");
 
   return (
     <section
@@ -306,13 +280,7 @@ function MyWaveHero() {
             type="button"
             variant="secondary"
             onClick={handleGlyphClick}
-            aria-label={
-              isRu
-                ? "Настроить волну"
-                : isUk
-                  ? "Налаштувати хвилю"
-                  : "Configure your wave"
-            }
+            aria-label={t("home.wave.configure_your")}
             className={`${HERO_BUTTON_CLASS} ${HERO_GLASS_BUTTON_CLASS} !w-[52px] !p-0 text-text-primary`}
           >
             <Settings6Line size={16} />
@@ -323,13 +291,7 @@ function MyWaveHero() {
       <div className="absolute right-[24px] inset-y-0 aspect-[1.85/1] h-full max-w-[56%]">
         <button
           type="button"
-          aria-label={
-            isRu
-              ? "Настроить волну"
-              : isUk
-                ? "Налаштувати хвилю"
-                : "Configure your wave"
-          }
+          aria-label={t("home.wave.configure_your")}
           onClick={handleGlyphClick}
           className="block h-full w-full cursor-pointer border-0 bg-transparent p-0 transition-transform duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-primary/50 rounded-full"
         >
