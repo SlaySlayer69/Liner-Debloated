@@ -527,7 +527,7 @@ export function OverlayPlayer() {
                   transition={TEXT_SWAP}
                 >
                   <ScrollableText
-                    text={state.track?.title || "No track playing"}
+                    text={state.track?.title || t("player.nothing_playing")}
                     isParentHovered={isInfoHovered}
                     className="text-body font-normal leading-[16px] text-white tracking-tight"
                   />

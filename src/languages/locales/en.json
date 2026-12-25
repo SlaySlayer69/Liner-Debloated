@@ -740,7 +740,9 @@
       "word": "Word",
       "syllable": "Syllable"
     },
-    "search_genius": "Search on Genius"
+    "search_genius": "Search on Genius",
+    "favorite_added": "Added to favorites",
+    "favorite_removed": "Removed from favorites"
   },
   "playlist": {
     "cover": {

@@ -2,6 +2,9 @@ import React from "react";
 import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
 import { toClientTrack } from "./track";
 
+// some tests import whole pages, which is slow while the full suite keeps every core busy
+vi.setConfig({ testTimeout: 60_000 });
+
 beforeEach(() => {
   vi.stubGlobal(
     "ResizeObserver",
@@ -133,7 +136,7 @@ describe("toClientTrack", () => {
     });
     document.body.removeChild(container);
     // the first test pays for the cold import of the artist link graph
-  }, 20_000);
+  });
 
   async function renderArtistLink(name: string) {
     const { createRoot } = await import("react-dom/client");

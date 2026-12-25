@@ -11,6 +11,7 @@ import { useCoverSrc } from "@/features/covers";
 import { getAuthSession } from "@/shared/api";
 import { useAuthStore } from "@/features/auth/store/authStore";
 import { showToast } from "@/shared/ui/Toast";
+import { createTranslatorSync, getStoredLocale } from "@/languages";
 import { trackArtistNames } from "@/shared/lib/trackArtistNames";
 import type { OverlayAction, OverlayStatePayload } from "../contracts";
 import { useOverlaySettingsStore } from "../store/overlaySettingsStore";
@@ -169,14 +170,15 @@ export function useOverlaySync() {
               toggleLike(currentTrack.id, {
                 onSuccess: (liked) => {
                   if (!fromGlobal) return;
+                  const t = createTranslatorSync(getStoredLocale());
                   showToast(
                     currentTrack.title || "Song",
                     liked ? "checkmark" : "info",
                     {
                       id: `like-toast-${currentTrack.id}`,
                       description: liked
-                        ? "Added to favorites"
-                        : "Removed from favorites",
+                        ? t("player.favorite_added")
+                        : t("player.favorite_removed"),
                     },
                   );
                 },
